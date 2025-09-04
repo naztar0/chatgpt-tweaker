@@ -1,0 +1,200 @@
+/**
+ * Copyright (c) 2025 Nazar Taran
+ * All rights reserved.
+ *
+ * This source code is provided for reference and review only.
+ * Copying, modifying, or distributing this code without permission is prohibited.
+ */
+
+import log from 'loglevel';
+import { getConfig, getConfigSync, updateConfig } from '@/utils/scriptManagement';
+import { getSettings } from '@/utils/settingsManagement';
+import { utf8ToBase64 } from '@/utils/helpers';
+import { debuggerAttachedTabs, debuggerRootFetchedTabs, debuggerScripts } from '@/utils/instantStorage';
+import { patches } from '@/patches';
+import { TARGET_URL_RE } from '@/config';
+
+export const detachDebugger = (tabId: number) => {
+  chrome.debugger.detach({ tabId }).catch(log.warn);
+  log.debug('debugger detached');
+};
+
+const applyPatches = (text: string, scriptsConfig: ScriptConfig[]) => {
+  let out = text;
+  scriptsConfig.forEach((script) => {
+    const scriptPatches = patches[script.alias];
+    if (scriptPatches?.length) {
+      for (const { re, to } of scriptPatches) {
+        out = out.replace(re, to);
+      }
+    }
+  });
+  return out;
+};
+
+const sendDebug = (tabId: number, method: string, params: Object, sessionId?: string) => {
+  return new Promise((res, rej) => {
+    chrome.debugger.sendCommand(
+      sessionId ? { ...{ tabId }, sessionId } : { tabId },
+      method, params || {},
+      r => chrome.runtime.lastError ? rej(chrome.runtime.lastError) : res(r)
+    );
+  });
+};
+
+const initSession = async (tabId: number, tabUrl: string, scriptsConfig: ScriptConfig[], sessionId?: string) => {
+  const patterns = [
+    ...scriptsConfig.flatMap((script) => [
+      { urlPattern: script.url, requestStage: 'Response' },
+    ]),
+    ...[
+      { urlPattern: tabUrl, requestStage: 'Response' },
+    ],
+  ];
+  await Promise.all([
+    sendDebug(tabId, 'Network.enable', {}, sessionId),
+    sendDebug(tabId, 'Network.setCacheDisabled', { cacheDisabled: true }, sessionId),
+    sendDebug(tabId, 'Fetch.enable', { patterns }, sessionId),
+  ]);
+};
+
+export const attachDebugger = async (tabId: number, tabUrl: string) => {
+  const ready = debuggerAttachedTabs.has(tabId)
+  if (ready) {
+    debuggerAttachedTabs.delete(tabId);
+    return;
+  }
+
+  const settings = await getSettings();
+  if (!settings.diagnosticMode) {
+    return;
+  }
+
+  const config = await getConfig();
+  if (!config.ok || !config.scriptsConfig.length) {
+    return;
+  }
+
+  try {
+    await chrome.debugger.attach({ tabId }, '1.3');
+    setTimeout(() => detachDebugger(tabId), 1e4); // just in case, if no requests will be intercepted
+    log.debug('debugger attached');
+  } catch (e) {
+    log.warn(e);
+    return;
+  }
+
+  debuggerScripts.value = config.scriptsConfig;
+  await initSession(tabId, tabUrl, debuggerScripts.value);
+
+  debuggerAttachedTabs.add(tabId);
+  debuggerRootFetchedTabs.delete(tabId);
+
+  await chrome.tabs.reload(tabId);
+};
+
+export const debugEventHandler = async (
+  session: chrome.debugger.DebuggerSession,
+  method: string,
+  params?: Object,
+) => {
+  if (method !== 'Fetch.requestPaused' || !params) {
+    return;
+  }
+
+  const { tabId } = session;
+  const { requestId, request, responseStatusCode } = params as DebuggerEventParams;
+
+  if (!tabId || !requestId) {
+    return;
+  }
+
+  const url = new URL(request.url);
+
+  if (TARGET_URL_RE.test(url.origin)) {
+    debuggerRootFetchedTabs.add(tabId);
+  }
+
+  // if it's an old request before page reload, we need to ignore it
+  if (!debuggerRootFetchedTabs.has(tabId)) {
+    await chrome.debugger.sendCommand({ tabId }, 'Fetch.continueRequest', { requestId });
+    return;
+  }
+
+  log.debug(request)
+
+  if (responseStatusCode < 200 || responseStatusCode >= 300) {
+    await chrome.debugger.sendCommand({ tabId }, 'Fetch.continueRequest', { requestId });
+    detachDebugger(tabId);
+    return;
+  }
+
+  const { body, base64Encoded } = await chrome.debugger.sendCommand(
+    { tabId }, 'Fetch.getResponseBody', { requestId },
+  ) as DebuggerResponseBody;
+
+  // decode into string (expecting identity)
+  const raw = base64Encoded ? atob(body) : body;
+  const buf = new Uint8Array([...raw].map(c => c.charCodeAt(0)));
+  const originalText = new TextDecoder('utf-8').decode(buf);
+
+  if (TARGET_URL_RE.test(url.origin)) {
+    await chrome.debugger.sendCommand({ tabId }, 'Fetch.continueRequest', { requestId });
+    const match = originalText.match(/\\"accessToken\\",\\"(?<value>[\w._-]+)\\"/);
+    if (match?.groups?.value) {
+      updateConfig({ authToken: match?.groups?.value }).then();
+    }
+    return;
+  }
+
+  const config = await getConfig();
+  const patchedText = applyPatches(originalText, config.scriptsConfig);
+
+  if (method === 'Fetch.requestPaused') {
+    await chrome.debugger.sendCommand({ tabId }, 'Fetch.fulfillRequest', {
+      requestId: requestId,
+      responseCode: 200,
+      responseHeaders: [
+        { name: 'Content-Type', value: 'text/javascript; charset=utf-8' },
+        { name: 'Access-Control-Allow-Origin', value: '*' },
+        { name: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
+      ],
+      body: utf8ToBase64(patchedText),
+    });
+    detachDebugger(tabId);
+  }
+};
+
+export const onBeforeRequestHandler = (details: chrome.webRequest.WebRequestBodyDetails): chrome.webRequest.BlockingResponse => {
+  const filter = browser.webRequest.filterResponseData(details.requestId);
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const url = new URL(details.url);
+
+  let buf = '';
+  filter.ondata = (event) => buf += decoder.decode(event.data, { stream: true });
+
+  filter.onstop = () => {
+    let out = buf;
+
+    if (details.type === 'main_frame') {
+      const match = out.match(/\\"accessToken\\",\\"(?<value>[\w._-]+)\\"/);
+      if (match?.groups?.value) {
+        updateConfig({ authToken: match?.groups?.value }).then();
+      }
+    }
+
+    if (details.type === 'script') {
+      const config = getConfigSync();
+      if (config.scriptsConfig.map((script) => script.url).includes(url.origin + url.pathname)) {
+        out = applyPatches(out, config.scriptsConfig);
+      }
+    }
+
+    filter.write(encoder.encode(out));
+    filter.close();
+  };
+
+  filter.onerror = () => log.error('StreamFilter error:', filter.error);
+  return {};
+};

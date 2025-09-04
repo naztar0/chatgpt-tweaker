@@ -1,0 +1,19 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Diagnose ChatGPT’s interface and apply small compatibility fixes." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Files" },
+  "files_col_name": { "message": "Name" },
+  "files_col_size": { "message": "Size" },
+  "files_col_date": { "message": "Date created" },
+  "files_preview": { "message": "Preview" },
+  "files_download": { "message": "Download" },
+  "no_files_found": { "message": "No files found" },
+
+  "settings_title": { "message": "Settings" },
+  "settings_enable_diagnostic_mode": { "message": "Diagnostic mode" },
+  "settings_open_image_prompts_by_default": { "message": "Open image prompts by default" },
+
+  "support": { "message": "Support" }
+}

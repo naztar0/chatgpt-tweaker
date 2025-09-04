@@ -1,0 +1,80 @@
+/**
+ * Copyright (c) 2025 Nazar Taran
+ * All rights reserved.
+ *
+ * This source code is provided for reference and review only.
+ * Copying, modifying, or distributing this code without permission is prohibited.
+ */
+
+.tweaker-files-button:not(.loading) .loader {
+  display: none;
+}
+
+.tweaker-files-empty {
+  & div {
+    padding: 20px;
+    font-size: 18px;
+    text-align: center;
+    border: 2px dashed currentColor;
+    border-radius: 16px;
+  }
+}
+
+.tweaker-files-table {
+  & table {
+    width: 100%;
+    table-layout: fixed;
+
+    & colgroup {
+      & col:nth-child(1) { width: 40%; }
+      & col:nth-child(2) { width: 30%; }
+      & col:nth-child(3) { width: 15%; }
+      & col:nth-child(4) { width: 15%; }
+    }
+
+    & thead {
+      text-align: left;
+
+      & th {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: var(--font-weight-semibold);
+        cursor: pointer;
+        padding: 8px 16px;
+
+        &:active {
+          scale: 0.98;
+        }
+      }
+    }
+
+    & tbody {
+      font-size: var(--text-sm);
+
+      & tr {
+        padding: 10px;
+
+        & td {
+          padding: 8px 16px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+
+          &:first-child {
+            border-top-left-radius: var(--radius-lg);
+            border-bottom-left-radius: var(--radius-lg);
+          }
+
+          &:last-child {
+            border-top-right-radius: var(--radius-lg);
+            border-bottom-right-radius: var(--radius-lg);
+          }
+
+          &:nth-child(3) {
+            text-align: end;
+          }
+        }
+      }
+    }
+  }
+}

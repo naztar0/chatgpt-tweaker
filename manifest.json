@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extension_name__",
+  "description": "__MSG_extension_description__",
+  "version": "1.0.0",
+  "author": {
+    "email": "hello@neulen.dev"
+  },
+  "homepage_url": "https://chatgpt-tweaker.neulen.dev",
+  "default_locale": "en",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
+      "32": "icons/icon32.png"
+    },
+    "default_title": "__MSG_extension_default_title__",
+    "default_area": "navbar",
+    "default_popup": "src/pages/popup/index.html"
+  },
+  "permissions": [
+    "storage",
+    "debugger",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://*.oaistatic.com/*"
+  ],
+  "background": {
+    "service_worker": "src/services/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://chatgpt.com/*"],
+      "js": ["src/inject/tempChatButton.ts"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://chatgpt.com/*"],
+      "js": ["src/inject/imagePrompts.ts"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://chatgpt.com/*"],
+      "js": ["src/inject/filesTable.ts"],
+      "run_at": "document_idle"
+    }
+  ]
+}

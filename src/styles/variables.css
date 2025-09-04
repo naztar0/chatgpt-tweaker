@@ -1,0 +1,18 @@
+/**
+ * Copyright (c) 2025 Nazar Taran
+ * All rights reserved.
+ *
+ * This source code is provided for reference and review only.
+ * Copying, modifying, or distributing this code without permission is prohibited.
+ */
+
+:root {
+  --accent-color: #7877c6;
+  --background-color: #fff;
+  --text-color: #262626;
+
+  @media (prefers-color-scheme: dark) {
+    --background-color: #121212;
+    --text-color: #d9d9d9;
+  }
+}
