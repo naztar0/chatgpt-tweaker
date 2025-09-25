@@ -20,12 +20,18 @@ export const patches: Record<string, Patch[]> = {
     },
     // enable edit button for messages with research
     {
-      re: /(=)[$\w]+\?\.metadata\?\.system_hints\?\.includes\([$\w]+\.Research\)/,
+      re: /(=)\([$\w]+=\([$\w]+=[$\w]+==null\?void 0:[$\w]+\.metadata\)==null\?void 0:[$\w]+\.system_hints\)==null\?void 0:[$\w]+\.includes\([$\w]+\.Research\)/,
       to: '$1false',
     },
     // enable edit button for messages with photo
     {
       re: /(=)[$\w]+\.some\([$\w]+=>[$\w]+\.content\.content_type===[$\w]+\.MultimodalText\)/,
+      to: '$1false',
+    },
+
+    // LEGACY enable edit button for messages with research
+    {
+      re: /(=)[$\w]+\?\.metadata\?\.system_hints\?\.includes\([$\w]+\.Research\)/,
       to: '$1false',
     },
   ],
