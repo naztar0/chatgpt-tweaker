@@ -14,7 +14,7 @@ export const patches: Patch[] = [
   },
   // enable refresh button for messages with photo
   {
-    re: /(return )[$\w]+(\?[$\w]+\.jsx\([$\w]+,\{messages:[$\w]+,onModelSelect:[$\w]+}\))/,
+    re: /(return [\w$=|?!(\[\]]+\?\([$\w]+=)[$\w]+(\?[$\w]+\.jsx\([$\w]+,\{messages:[$\w]+,onModelSelect:[$\w]+}\))/,
     to: '$1false$2',
   },
   // enable edit button for messages with research
