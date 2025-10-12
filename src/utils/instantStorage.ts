@@ -8,4 +8,4 @@
 
 export const debuggerAttachedTabs = new Set<number>();
 export const debuggerRootFetchedTabs = new Set<number>();
-export const debuggerScripts: { value: ScriptConfig[] } = { value: [] };
+export const debuggerScriptsCount: { target: number, current: number } = { target: 0, current: 0 };

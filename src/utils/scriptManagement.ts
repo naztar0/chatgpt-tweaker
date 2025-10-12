@@ -11,7 +11,8 @@ import { FIREFOX } from '@/config';
 
 const initConfig: Config = {
   ok: false,
-  scriptsConfig: [],
+  scriptsCount: 0,
+  scriptsUrls: [],
 };
 
 export const refreshConfig = async () => {

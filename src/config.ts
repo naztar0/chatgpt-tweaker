@@ -11,7 +11,7 @@ export const FIREFOX: boolean = import.meta.env.VITE_FIREFOX === 'true';
 export const SITE_LANGUAGES: string[] = import.meta.env.VITE_SITE_LANGUAGES.split(',');
 export const SITE_URL: string = import.meta.env.VITE_SITE_URL;
 
-export const API_PATH: string = '/api';
+export const API_PATH: string = '/api/v1';
 export const ON_INSTALL_PATH: string = '/welcome';
 export const SUPPORT_PATH: string = '/faq';
 

@@ -10,7 +10,7 @@ import log from 'loglevel';
 import { getConfig, getConfigSync, updateConfig } from '@/utils/scriptManagement';
 import { getSettings } from '@/utils/settingsManagement';
 import { utf8ToBase64 } from '@/utils/helpers';
-import { debuggerAttachedTabs, debuggerRootFetchedTabs, debuggerScripts } from '@/utils/instantStorage';
+import { debuggerAttachedTabs, debuggerRootFetchedTabs, debuggerScriptsCount } from '@/utils/instantStorage';
 import { patches } from '@/patches';
 import { TARGET_URL_RE } from '@/config';
 
@@ -19,16 +19,11 @@ export const detachDebugger = (tabId: number) => {
   log.debug('debugger detached');
 };
 
-const applyPatches = (text: string, scriptsConfig: ScriptConfig[]) => {
+const applyPatches = (text: string) => {
   let out = text;
-  scriptsConfig.forEach((script) => {
-    const scriptPatches = patches[script.alias];
-    if (scriptPatches?.length) {
-      for (const { re, to } of scriptPatches) {
-        out = out.replace(re, to);
-      }
-    }
-  });
+  for (const { re, to } of patches) {
+    out = out.replace(re, to);
+  }
   return out;
 };
 
@@ -42,10 +37,10 @@ const sendDebug = (tabId: number, method: string, params: Object, sessionId?: st
   });
 };
 
-const initSession = async (tabId: number, tabUrl: string, scriptsConfig: ScriptConfig[], sessionId?: string) => {
+const initSession = async (tabId: number, tabUrl: string, scriptsUrls: string[], sessionId?: string) => {
   const patterns = [
-    ...scriptsConfig.flatMap((script) => [
-      { urlPattern: script.url, requestStage: 'Response' },
+    ...scriptsUrls.flatMap((url) => [
+      { urlPattern: url, requestStage: 'Response' },
     ]),
     ...[
       { urlPattern: tabUrl, requestStage: 'Response' },
@@ -71,7 +66,7 @@ export const attachDebugger = async (tabId: number, tabUrl: string) => {
   }
 
   const config = await getConfig();
-  if (!config.ok || !config.scriptsConfig.length) {
+  if (!config.ok || !config.scriptsUrls.length) {
     return;
   }
 
@@ -84,8 +79,8 @@ export const attachDebugger = async (tabId: number, tabUrl: string) => {
     return;
   }
 
-  debuggerScripts.value = config.scriptsConfig;
-  await initSession(tabId, tabUrl, debuggerScripts.value);
+  debuggerScriptsCount.target = config.scriptsCount;
+  await initSession(tabId, tabUrl, config.scriptsUrls);
 
   debuggerAttachedTabs.add(tabId);
   debuggerRootFetchedTabs.delete(tabId);
@@ -147,8 +142,7 @@ export const debugEventHandler = async (
     return;
   }
 
-  const config = await getConfig();
-  const patchedText = applyPatches(originalText, config.scriptsConfig);
+  const patchedText = applyPatches(originalText);
 
   if (method === 'Fetch.requestPaused') {
     await chrome.debugger.sendCommand({ tabId }, 'Fetch.fulfillRequest', {
@@ -161,7 +155,10 @@ export const debugEventHandler = async (
       ],
       body: utf8ToBase64(patchedText),
     });
-    detachDebugger(tabId);
+    if (++debuggerScriptsCount.current >= debuggerScriptsCount.target) {
+      debuggerScriptsCount.current = 0;
+      detachDebugger(tabId);
+    }
   }
 };
 
@@ -186,8 +183,8 @@ export const onBeforeRequestHandler = (details: chrome.webRequest.WebRequestBody
 
     if (details.type === 'script') {
       const config = getConfigSync();
-      if (config.scriptsConfig.map((script) => script.url).includes(url.origin + url.pathname)) {
-        out = applyPatches(out, config.scriptsConfig);
+      if (config.scriptsUrls.includes(url.origin + url.pathname)) {
+        out = applyPatches(out);
       }
     }
 

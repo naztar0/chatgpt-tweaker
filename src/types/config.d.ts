@@ -11,13 +11,9 @@ interface Patch {
   to: string;
 }
 
-interface ScriptConfig {
-  url: string;
-  alias: string;
-}
-
 interface Config {
   ok: boolean;
-  scriptsConfig: ScriptConfig[];
+  scriptsCount: number;
+  scriptsUrls: string[];
   authToken?: string;
 }
