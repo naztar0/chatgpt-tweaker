@@ -13,6 +13,8 @@ interface Patch {
 
 interface Config {
   ok: boolean;
+  remoteMatches: number[];
+  localMatches: number[];
   scriptsCount: number;
   scriptsUrls: string[];
   authToken?: string;

@@ -7,7 +7,7 @@
  */
 
 import log from 'loglevel';
-import { getConfig, getConfigSync, updateConfig } from '@/utils/scriptManagement';
+import { getConfig, getConfigSync, updateConfig, addLocalMatches } from '@/utils/scriptManagement';
 import { getSettings } from '@/utils/settingsManagement';
 import { utf8ToBase64 } from '@/utils/helpers';
 import { debuggerAttachedTabs, debuggerRootFetchedTabs, debuggerScriptsCount } from '@/utils/instantStorage';
@@ -21,10 +21,16 @@ export const detachDebugger = (tabId: number) => {
 
 const applyPatches = (text: string) => {
   let out = text;
-  for (const { re, to } of patches) {
-    out = out.replace(re, to);
+  const matches: number[] = [];
+  for (let i = 0; i < patches.length; i++) {
+    const { re, to } = patches[i];
+    const match = re.test(text);
+    if (match) {
+      out = out.replace(re, to);
+      matches.push(i + 1);
+    }
   }
-  return out;
+  return { text: out, matches };
 };
 
 const sendDebug = (tabId: number, method: string, params: Object, sessionId?: string) => {
@@ -81,6 +87,7 @@ export const attachDebugger = async (tabId: number, tabUrl: string) => {
 
   debuggerScriptsCount.target = config.scriptsCount;
   await initSession(tabId, tabUrl, config.scriptsUrls);
+  await updateConfig({ localMatches: [] });
 
   debuggerAttachedTabs.add(tabId);
   debuggerRootFetchedTabs.delete(tabId);
@@ -142,7 +149,8 @@ export const debugEventHandler = async (
     return;
   }
 
-  const patchedText = applyPatches(originalText);
+  const patched = applyPatches(originalText);
+  addLocalMatches(patched.matches).then();
 
   if (method === 'Fetch.requestPaused') {
     await chrome.debugger.sendCommand({ tabId }, 'Fetch.fulfillRequest', {
@@ -153,7 +161,7 @@ export const debugEventHandler = async (
         { name: 'Access-Control-Allow-Origin', value: '*' },
         { name: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
       ],
-      body: utf8ToBase64(patchedText),
+      body: utf8ToBase64(patched.text),
     });
     if (++debuggerScriptsCount.current >= debuggerScriptsCount.target) {
       debuggerScriptsCount.current = 0;
@@ -184,7 +192,9 @@ export const onBeforeRequestHandler = (details: chrome.webRequest.WebRequestBody
     if (details.type === 'script') {
       const config = getConfigSync();
       if (config.scriptsUrls.includes(url.origin + url.pathname)) {
-        out = applyPatches(out);
+        const patched = applyPatches(out);
+        out = patched.text;
+        addLocalMatches(patched.matches).then();
       }
     }
 

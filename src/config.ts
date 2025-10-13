@@ -18,3 +18,5 @@ export const SUPPORT_PATH: string = '/faq';
 export const TARGET_URL_RE = /^https?:\/\/(www\.)?chatgpt\.com.*$/;
 export const TARGET_URL_PM = '*://chatgpt.com/*';
 export const STATIC_URL_PM = '*://*.oaistatic.com/assets/*';
+
+export const TOTAL_PATCHES = 4;

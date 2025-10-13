@@ -16,6 +16,22 @@ a {
   font-size: 14px;
 }
 
+.hidden {
+  display: none !important;
+}
+
+.green { color: #48a84c; }
+.orange { color: #d98200; }
+.yellow { color: #e6bb00; }
+.red { color: #ab2e26; }
+
+@media (prefers-color-scheme: dark) {
+  .green { color: #4db350; }
+  .orange { color: #ff9900; }
+  .yellow { color: #f0dc00; }
+  .red { color: #fa4437; }
+}
+
 .container {
   background: var(--background-color);
   color: var(--text-color);
@@ -24,11 +40,24 @@ a {
   flex-direction: column;
   gap: 8px;
 
-  & .title {
-    font-size: 18px;
-    font-weight: bold;
-    margin-top: 0;
+  & .header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 8px;
+
+    & .title {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    & svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
   }
 
   & .switch {
@@ -50,9 +79,71 @@ a {
     line-height: 20px;
   }
 
-  & svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+  & .status {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding: 0 0 0 6px;
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+
+    & .dot {
+      width: 8px;
+      height: 8px;
+      background-color: currentColor;
+      border-radius: 50%;
+      animation: dot-blink 3s ease-out infinite;
+    }
   }
+
+  & .patches-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+
+    & .patch {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+    }
+
+    & .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      padding: 6px;
+      border: 1px solid rgba(128, 128, 128, 0.5);
+      border-radius: 6px;
+
+      & .item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        line-height: 12px;
+
+        & .dot {
+          width: 8px;
+          height: 8px;
+          background-color: currentColor;
+          border-radius: 30%;
+        }
+      }
+    }
+  }
+}
+
+@keyframes dot-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
 }

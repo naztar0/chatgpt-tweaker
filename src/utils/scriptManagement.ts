@@ -11,6 +11,8 @@ import { FIREFOX } from '@/config';
 
 const initConfig: Config = {
   ok: false,
+  remoteMatches: [],
+  localMatches: [],
   scriptsCount: 0,
   scriptsUrls: [],
 };
@@ -34,7 +36,17 @@ export const getConfig = async () => {
     await chrome.storage.local.set({ config: initConfig });
     storage = await chrome.storage.local.get<{ config: Config }>(['config']);
   }
-  return storage.config;
+  return initializeConfig(storage.config);
+};
+
+const initializeConfig = (config: Config) => {
+  // check all config fields and add missing ones
+  for (const key of Object.keys(initConfig) as (keyof Config)[]) {
+    if (config[key] === undefined) {
+      config[key] = initConfig[key] as never;
+    }
+  }
+  return config;
 };
 
 export const getConfigSync = ()=> {
@@ -51,4 +63,10 @@ export const updateConfig = async (update: Partial<Config>) => {
   if (FIREFOX) {
     localStorage.setItem('config', JSON.stringify({ ...config, ...update }));
   }
+};
+
+export const addLocalMatches = async (matches: number[]) => {
+  const config = await getConfig();
+  const localMatches = Array.from(new Set(config.localMatches.concat(matches)));
+  await updateConfig({ localMatches });
 };
