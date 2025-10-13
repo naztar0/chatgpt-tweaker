@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Diagnostiser ChatGPT-grensesnittet og bruk små kompatibilitets-patcher." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Filer" },
+  "files_col_name": { "message": "Navn" },
+  "files_col_size": { "message": "Størrelse" },
+  "files_col_date": { "message": "Opprettelsesdato" },
+  "files_preview": { "message": "Forhåndsvisning" },
+  "files_download": { "message": "Last ned" },
+  "no_files_found": { "message": "Ingen filer funnet" },
+
+  "settings_title": { "message": "Innstillinger" },
+  "settings_enable_diagnostic_mode": { "message": "Diagnosemodus" },
+  "settings_open_image_prompts_by_default": { "message": "Åpne bildeprompter som standard" },
+
+  "functional_patches": { "message": "$1% av patchene fungerer" },
+  "patches_legend_1": { "message": "fungerer" },
+  "patches_legend_2": { "message": "ødelagt" },
+  "patches_legend_3": { "message": "fikset (venter på oppdatering)" },
+  "patch_title_1": { "message": "Aktiver regenereringsknappen for egendefinerte GPT-er og prosjekter" },
+  "patch_title_2": { "message": "Aktiver regenereringsknappen for meldinger med bilde" },
+  "patch_title_3": { "message": "Aktiver redigeringsknappen for meldinger med forskning" },
+  "patch_title_4": { "message": "Aktiver redigeringsknappen for meldinger med bilde" },
+
+  "support": { "message": "Brukerstøtte" }
+}

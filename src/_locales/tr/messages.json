@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "ChatGPT arayüzünü teşhis eder ve küçük uyumluluk patch’leri uygular." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Dosyalar" },
+  "files_col_name": { "message": "Ad" },
+  "files_col_size": { "message": "Boyut" },
+  "files_col_date": { "message": "Oluşturulma tarihi" },
+  "files_preview": { "message": "Önizleme" },
+  "files_download": { "message": "İndir" },
+  "no_files_found": { "message": "Dosya bulunamadı" },
+
+  "settings_title": { "message": "Ayarlar" },
+  "settings_enable_diagnostic_mode": { "message": "Tanılama modu" },
+  "settings_open_image_prompts_by_default": { "message": "Görsel prompt’ları varsayılan olarak aç" },
+
+  "functional_patches": { "message": "Patch’lerin $1%’i çalışıyor" },
+  "patches_legend_1": { "message": "çalışıyor" },
+  "patches_legend_2": { "message": "bozuk" },
+  "patches_legend_3": { "message": "düzeltildi (güncelleme bekleniyor)" },
+  "patch_title_1": { "message": "Özel GPT’ler ve projeler için yeniden oluştur düğmesini etkinleştir" },
+  "patch_title_2": { "message": "Fotoğraflı mesajlar için yeniden oluştur düğmesini etkinleştir" },
+  "patch_title_3": { "message": "Araştırmalı mesajlar için düzenle düğmesini etkinleştir" },
+  "patch_title_4": { "message": "Fotoğraflı mesajlar için düzenle düğmesini etkinleştir" },
+
+  "support": { "message": "Destek" }
+}

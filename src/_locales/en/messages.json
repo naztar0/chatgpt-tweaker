@@ -19,8 +19,8 @@
   "patches_legend_1": { "message": "functional" },
   "patches_legend_2": { "message": "broken" },
   "patches_legend_3": { "message": "fixed (pending update)" },
-  "patch_title_1": { "message": "Enable refresh button for custom GPTs and projects" },
-  "patch_title_2": { "message": "Enable refresh button for messages with photo" },
+  "patch_title_1": { "message": "Enable regenerate button for custom GPTs and projects" },
+  "patch_title_2": { "message": "Enable regenerate button for messages with photo" },
   "patch_title_3": { "message": "Enable edit button for messages with research" },
   "patch_title_4": { "message": "Enable edit button for messages with photo" },
 

@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Diagnosticér ChatGPT’s interface og anvend små kompatibilitets-patches." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Filer" },
+  "files_col_name": { "message": "Navn" },
+  "files_col_size": { "message": "Størrelse" },
+  "files_col_date": { "message": "Oprettelsesdato" },
+  "files_preview": { "message": "Forhåndsvisning" },
+  "files_download": { "message": "Download" },
+  "no_files_found": { "message": "Ingen filer fundet" },
+
+  "settings_title": { "message": "Indstillinger" },
+  "settings_enable_diagnostic_mode": { "message": "Diagnostisk tilstand" },
+  "settings_open_image_prompts_by_default": { "message": "Åbn billed-prompts som standard" },
+
+  "functional_patches": { "message": "$1% af patchene fungerer" },
+  "patches_legend_1": { "message": "fungerer" },
+  "patches_legend_2": { "message": "defekt" },
+  "patches_legend_3": { "message": "rettet (afventer opdatering)" },
+  "patch_title_1": { "message": "Aktivér regenerer-knappen for brugerdefinerede GPT’er og projekter" },
+  "patch_title_2": { "message": "Aktivér regenerer-knappen for beskeder med foto" },
+  "patch_title_3": { "message": "Aktivér rediger-knappen for beskeder med research" },
+  "patch_title_4": { "message": "Aktivér rediger-knappen for beskeder med foto" },
+
+  "support": { "message": "Support" }
+}

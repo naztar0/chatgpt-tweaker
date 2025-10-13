@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Diagnostiquer l’interface de ChatGPT et appliquer de petits patchs de compatibilité." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Fichiers" },
+  "files_col_name": { "message": "Nom" },
+  "files_col_size": { "message": "Taille" },
+  "files_col_date": { "message": "Date de création" },
+  "files_preview": { "message": "Aperçu" },
+  "files_download": { "message": "Télécharger" },
+  "no_files_found": { "message": "Aucun fichier trouvé" },
+
+  "settings_title": { "message": "Paramètres" },
+  "settings_enable_diagnostic_mode": { "message": "Mode diagnostic" },
+  "settings_open_image_prompts_by_default": { "message": "Ouvrir les prompts d’image par défaut" },
+
+  "functional_patches": { "message": "$1% des patchs sont fonctionnels" },
+  "patches_legend_1": { "message": "fonctionnel" },
+  "patches_legend_2": { "message": "cassé" },
+  "patches_legend_3": { "message": "corrigé (en attente de mise à jour)" },
+  "patch_title_1": { "message": "Activer le bouton Régénérer pour les GPTs et projets personnalisés" },
+  "patch_title_2": { "message": "Activer le bouton Régénérer pour les messages avec photo" },
+  "patch_title_3": { "message": "Activer le bouton Modifier pour les messages avec recherche" },
+  "patch_title_4": { "message": "Activer le bouton Modifier pour les messages avec photo" },
+
+  "support": { "message": "Assistance" }
+}

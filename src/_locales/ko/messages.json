@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "ChatGPT 인터페이스를 진단하고 작은 호환성 패치를 적용합니다." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "파일" },
+  "files_col_name": { "message": "이름" },
+  "files_col_size": { "message": "크기" },
+  "files_col_date": { "message": "생성 날짜" },
+  "files_preview": { "message": "미리보기" },
+  "files_download": { "message": "다운로드" },
+  "no_files_found": { "message": "파일을 찾을 수 없습니다" },
+
+  "settings_title": { "message": "설정" },
+  "settings_enable_diagnostic_mode": { "message": "진단 모드" },
+  "settings_open_image_prompts_by_default": { "message": "이미지 프롬프트를 기본으로 열기" },
+
+  "functional_patches": { "message": "패치의 $1%가 작동 중" },
+  "patches_legend_1": { "message": "작동함" },
+  "patches_legend_2": { "message": "고장남" },
+  "patches_legend_3": { "message": "수정됨 (업데이트 대기 중)" },
+  "patch_title_1": { "message": "사용자 정의 GPT와 프로젝트에 재생성 버튼 활성화" },
+  "patch_title_2": { "message": "사진이 포함된 메시지에 재생성 버튼 활성화" },
+  "patch_title_3": { "message": "리서치 메시지에 편집 버튼 활성화" },
+  "patch_title_4": { "message": "사진이 포함된 메시지에 편집 버튼 활성화" },
+
+  "support": { "message": "지원" }
+}

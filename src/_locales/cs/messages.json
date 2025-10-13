@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Diagnostika rozhraní ChatGPT a použití malých oprav kompatibility (patchů)." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Soubory" },
+  "files_col_name": { "message": "Název" },
+  "files_col_size": { "message": "Velikost" },
+  "files_col_date": { "message": "Datum vytvoření" },
+  "files_preview": { "message": "Náhled" },
+  "files_download": { "message": "Stáhnout" },
+  "no_files_found": { "message": "Žádné soubory nenalezeny" },
+
+  "settings_title": { "message": "Nastavení" },
+  "settings_enable_diagnostic_mode": { "message": "Diagnostický režim" },
+  "settings_open_image_prompts_by_default": { "message": "Otevírat image prompty jako výchozí" },
+
+  "functional_patches": { "message": "$1% patchů funguje" },
+  "patches_legend_1": { "message": "funguje" },
+  "patches_legend_2": { "message": "nefunguje" },
+  "patches_legend_3": { "message": "opraveno (čeká na aktualizaci)" },
+  "patch_title_1": { "message": "Povolit tlačítko regenerace pro vlastní GPT a projekty" },
+  "patch_title_2": { "message": "Povolit tlačítko regenerace pro zprávy s fotografií" },
+  "patch_title_3": { "message": "Povolit tlačítko úprav pro zprávy s výzkumem" },
+  "patch_title_4": { "message": "Povolit tlačítko úprav pro zprávy s fotografií" },
+
+  "support": { "message": "Podpora" }
+}

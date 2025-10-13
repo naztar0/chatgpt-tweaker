@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Diagnose der ChatGPT-Oberfläche und Anwendung kleiner Kompatibilitäts-Patches." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Dateien" },
+  "files_col_name": { "message": "Name" },
+  "files_col_size": { "message": "Größe" },
+  "files_col_date": { "message": "Erstellungsdatum" },
+  "files_preview": { "message": "Vorschau" },
+  "files_download": { "message": "Herunterladen" },
+  "no_files_found": { "message": "Keine Dateien gefunden" },
+
+  "settings_title": { "message": "Einstellungen" },
+  "settings_enable_diagnostic_mode": { "message": "Diagnosemodus" },
+  "settings_open_image_prompts_by_default": { "message": "Bild-Prompts standardmäßig öffnen" },
+
+  "functional_patches": { "message": "$1% der Patches funktionieren" },
+  "patches_legend_1": { "message": "funktioniert" },
+  "patches_legend_2": { "message": "defekt" },
+  "patches_legend_3": { "message": "behoben (wartet auf Update)" },
+  "patch_title_1": { "message": "Regenerate-Schaltfläche für benutzerdefinierte GPTs und Projekte aktivieren" },
+  "patch_title_2": { "message": "Regenerate-Schaltfläche für Nachrichten mit Foto aktivieren" },
+  "patch_title_3": { "message": "Bearbeiten-Schaltfläche für Nachrichten mit Recherchen aktivieren" },
+  "patch_title_4": { "message": "Bearbeiten-Schaltfläche für Nachrichten mit Foto aktivieren" },
+
+  "support": { "message": "Support" }
+}

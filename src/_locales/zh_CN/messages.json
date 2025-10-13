@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "诊断 ChatGPT 的界面并应用一些小型兼容性补丁。" },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "文件" },
+  "files_col_name": { "message": "名称" },
+  "files_col_size": { "message": "大小" },
+  "files_col_date": { "message": "创建日期" },
+  "files_preview": { "message": "预览" },
+  "files_download": { "message": "下载" },
+  "no_files_found": { "message": "未找到文件" },
+
+  "settings_title": { "message": "设置" },
+  "settings_enable_diagnostic_mode": { "message": "诊断模式" },
+  "settings_open_image_prompts_by_default": { "message": "默认打开图片 prompt" },
+
+  "functional_patches": { "message": "$1% 的补丁可正常工作" },
+  "patches_legend_1": { "message": "正常" },
+  "patches_legend_2": { "message": "损坏" },
+  "patches_legend_3": { "message": "已修复（等待更新）" },
+  "patch_title_1": { "message": "为自定义 GPT 和项目启用重新生成按钮" },
+  "patch_title_2": { "message": "为带照片的消息启用重新生成按钮" },
+  "patch_title_3": { "message": "为带研究内容的消息启用编辑按钮" },
+  "patch_title_4": { "message": "为带照片的消息启用编辑按钮" },
+
+  "support": { "message": "支持" }
+}

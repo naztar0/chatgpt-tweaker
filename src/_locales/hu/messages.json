@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "A ChatGPT felület diagnosztizálása és kisebb kompatibilitási patch-ek alkalmazása." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Fájlok" },
+  "files_col_name": { "message": "Név" },
+  "files_col_size": { "message": "Méret" },
+  "files_col_date": { "message": "Létrehozás dátuma" },
+  "files_preview": { "message": "Előnézet" },
+  "files_download": { "message": "Letöltés" },
+  "no_files_found": { "message": "Nem találhatók fájlok" },
+
+  "settings_title": { "message": "Beállítások" },
+  "settings_enable_diagnostic_mode": { "message": "Diagnosztikai mód" },
+  "settings_open_image_prompts_by_default": { "message": "Képpromptek megnyitása alapértelmezetten" },
+
+  "functional_patches": { "message": "A patch-ek $1%-a működik" },
+  "patches_legend_1": { "message": "működik" },
+  "patches_legend_2": { "message": "nem működik" },
+  "patches_legend_3": { "message": "javítva (frissítésre vár)" },
+  "patch_title_1": { "message": "A Regenerate gomb engedélyezése az egyedi GPT-khez és projektekhez" },
+  "patch_title_2": { "message": "A Regenerate gomb engedélyezése a fényképes üzenetekhez" },
+  "patch_title_3": { "message": "Az Edit gomb engedélyezése a kutatási üzenetekhez" },
+  "patch_title_4": { "message": "Az Edit gomb engedélyezése a fényképes üzenetekhez" },
+
+  "support": { "message": "Támogatás" }
+}

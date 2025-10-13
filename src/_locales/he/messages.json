@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "אבחון הממשק של ChatGPT והחלת פאצ’ים קטנים לשיפור תאימות." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "קבצים" },
+  "files_col_name": { "message": "שם" },
+  "files_col_size": { "message": "גודל" },
+  "files_col_date": { "message": "תאריך יצירה" },
+  "files_preview": { "message": "תצוגה מקדימה" },
+  "files_download": { "message": "הורדה" },
+  "no_files_found": { "message": "לא נמצאו קבצים" },
+
+  "settings_title": { "message": "הגדרות" },
+  "settings_enable_diagnostic_mode": { "message": "מצב אבחון" },
+  "settings_open_image_prompts_by_default": { "message": "לפתוח פרומפטים של תמונות כברירת מחדל" },
+
+  "functional_patches": { "message": "$1% מהפאצ’ים עובדים" },
+  "patches_legend_1": { "message": "עובד" },
+  "patches_legend_2": { "message": "לא עובד" },
+  "patches_legend_3": { "message": "תוקן (ממתין לעדכון)" },
+  "patch_title_1": { "message": "לאפשר כפתור יצירת תגובה מחדש עבור GPTים מותאמים אישית ופרויקטים" },
+  "patch_title_2": { "message": "לאפשר כפתור יצירת תגובה מחדש עבור הודעות עם תמונה" },
+  "patch_title_3": { "message": "לאפשר כפתור עריכה עבור הודעות עם מחקר" },
+  "patch_title_4": { "message": "לאפשר כפתור עריכה עבור הודעות עם תמונה" },
+
+  "support": { "message": "תמיכה" }
+}

@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Διάγνωση της διεπαφής του ChatGPT και εφαρμογή μικρών patch συμβατότητας." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Αρχεία" },
+  "files_col_name": { "message": "Όνομα" },
+  "files_col_size": { "message": "Μέγεθος" },
+  "files_col_date": { "message": "Ημερομηνία δημιουργίας" },
+  "files_preview": { "message": "Προεπισκόπηση" },
+  "files_download": { "message": "Λήψη" },
+  "no_files_found": { "message": "Δεν βρέθηκαν αρχεία" },
+
+  "settings_title": { "message": "Ρυθμίσεις" },
+  "settings_enable_diagnostic_mode": { "message": "Διαγνωστική λειτουργία" },
+  "settings_open_image_prompts_by_default": { "message": "Άνοιγμα image prompts από προεπιλογή" },
+
+  "functional_patches": { "message": "Λειτουργεί το $1% των patch" },
+  "patches_legend_1": { "message": "λειτουργεί" },
+  "patches_legend_2": { "message": "δεν λειτουργεί" },
+  "patches_legend_3": { "message": "διορθώθηκε (αναμένεται ενημέρωση)" },
+  "patch_title_1": { "message": "Ενεργοποίηση του κουμπιού αναγέννησης για custom GPTs και projects" },
+  "patch_title_2": { "message": "Ενεργοποίηση του κουμπιού αναγέννησης για μηνύματα με φωτογραφία" },
+  "patch_title_3": { "message": "Ενεργοποίηση του κουμπιού επεξεργασίας για μηνύματα με έρευνα" },
+  "patch_title_4": { "message": "Ενεργοποίηση του κουμπιού επεξεργασίας για μηνύματα με φωτογραφία" },
+
+  "support": { "message": "Υποστήριξη" }
+}

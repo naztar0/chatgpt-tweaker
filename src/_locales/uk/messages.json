@@ -1,0 +1,28 @@
+{
+  "extension_name": { "message": "ChatGPT Tweaker" },
+  "extension_description": { "message": "Діагностика інтерфейсу ChatGPT і застосування невеликих виправлень сумісності." },
+  "extension_default_title": { "message": "ChatGPT Tweaker" },
+
+  "files_title": { "message": "Файли" },
+  "files_col_name": { "message": "Ім’я" },
+  "files_col_size": { "message": "Розмір" },
+  "files_col_date": { "message": "Дата створення" },
+  "files_preview": { "message": "Попередній перегляд" },
+  "files_download": { "message": "Завантажити" },
+  "no_files_found": { "message": "Файлів не знайдено" },
+
+  "settings_title": { "message": "Налаштування" },
+  "settings_enable_diagnostic_mode": { "message": "Діагностичний режим" },
+  "settings_open_image_prompts_by_default": { "message": "Відкривати промпти зображень за замовчуванням" },
+
+  "functional_patches": { "message": "Працює $1% патчів" },
+  "patches_legend_1": { "message": "працює" },
+  "patches_legend_2": { "message": "не працює" },
+  "patches_legend_3": { "message": "виправлено (очікує оновлення)" },
+  "patch_title_1": { "message": "Увімкнути кнопку перегенерації для кастомних GPT і проєктів" },
+  "patch_title_2": { "message": "Увімкнути кнопку перегенерації для повідомлень із фото" },
+  "patch_title_3": { "message": "Увімкнути кнопку редагування для повідомлень з дослідженнями" },
+  "patch_title_4": { "message": "Увімкнути кнопку редагування для повідомлень із фото" },
+
+  "support": { "message": "Підтримка" }
+}
