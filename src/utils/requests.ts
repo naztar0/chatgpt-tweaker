@@ -24,13 +24,37 @@ export async function sendApiRequest<T>(
   return { data, status: res.status };
 }
 
+const mergeLang = (l: string[]) => l.length > 1 ? `${l[0]}_${l[1].toUpperCase()}` : l[0];
+
+const langBaseToFull = () => {
+  const map = new Map<string, string>();
+  config.SITE_LANGUAGES.forEach((lang) => {
+    const split = lang.split('_');
+    if (split.length > 1 && !map.has(split[0])) {
+      map.set(split[0], lang);
+    }
+  });
+  return map;
+};
+
 export const initSiteLanguage = async () => {
-  const list = await chrome.i18n.getAcceptLanguages();
+  const list = (await chrome.i18n.getAcceptLanguages()).map((l) => l.replace('-', '_').split('_'));
+  const baseToFull = langBaseToFull();
   for (const l of list) {
-    if (config.SITE_LANGUAGES.includes(l)) {
-      siteLanguage = l; break;
-    } else if (config.SITE_LANGUAGES.includes(l.split('-')[0])) {
-      siteLanguage = l.split('-')[0]; break;
+    // en -> en, en_US -> en_US
+    if (config.SITE_LANGUAGES.includes(mergeLang(l))) {
+      siteLanguage = mergeLang(l);
+      break;
+    }
+    // en_US -> en
+    else if (config.SITE_LANGUAGES.includes(l[0])) {
+      siteLanguage = l[0];
+      break;
+    }
+    // en -> en_US
+    else if (baseToFull.has(l[0])) {
+      siteLanguage = baseToFull.get(l[0])!;
+      break;
     }
   }
 };
