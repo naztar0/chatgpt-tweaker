@@ -52,7 +52,7 @@ const main = async () => {
     },
   ];
 
-  const workingPatches = Math.round(config.localMatches.length * 100 / TOTAL_PATCHES);
+  const workingPatches = config.ok ? Math.round(config.localMatches.length * 100 / TOTAL_PATCHES) : 0;
   let statusColor: string;
   if (workingPatches < 30) {
     statusColor = 'red';
@@ -101,12 +101,17 @@ const main = async () => {
         ${[...Array(TOTAL_PATCHES).keys()].map((_, i) => {
           const match = i + 1;
           let statusIcon: string, statusColor: string;
-          if (config.localMatches.includes(match)) {
-            statusColor = 'green';
-            statusIcon = '✓';
-          } else if (!config.localMatches.includes(match) && config.remoteMatches.includes(match)) {
-            statusColor = 'orange';
-            statusIcon = '✗';
+          if (config.ok) {
+            if (config.localMatches.includes(match)) {
+              statusColor = 'green';
+              statusIcon = '✓';
+            } else if (!config.localMatches.includes(match) && config.remoteMatches.includes(match)) {
+              statusColor = 'orange';
+              statusIcon = '✗';
+            } else {
+              statusColor = 'red';
+              statusIcon = '✗';
+            }
           } else {
             statusColor = 'red';
             statusIcon = '✗';
