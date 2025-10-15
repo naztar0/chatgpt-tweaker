@@ -7,12 +7,12 @@
  */
 
 export const patches: Patch[] = [
-  // enable refresh button for gizmos (custom GPTs and projects)
+  // enable regenerate button for gizmos (custom GPTs and projects)
   {
     re: /(=![$\w]+\.some\([$\w]+=>[$\w]+\.getAudioAssetPointers\([$\w]+\)\.length>0\))&&![$\w]+&&![$\w]+/,
     to: '$1',
   },
-  // enable refresh button for messages with photo
+  // enable regenerate button for messages with photo
   {
     re: /(return [\w$=|?!(\[\]]+\?\([$\w]+=)[$\w]+(\?[$\w]+\.jsx\([$\w]+,\{messages:[$\w]+,onModelSelect:[$\w]+}\))/,
     to: '$1false$2',
