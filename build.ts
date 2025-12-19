@@ -6,7 +6,6 @@ import { randomUUID } from 'node:crypto';
 import dotenv from 'dotenv';
 import archiver from 'archiver';
 
-dotenv.config();
 log.setLevel(log.levels.INFO);
 
 const runCommand = (command: string) => {
@@ -47,6 +46,8 @@ const zipFolder = (source: string, out: string) => {
 };
 
 const buildChromium = async (mode: string) => {
+  dotenv.config();
+
   log.info('Building for Chromium');
   runCommand(`npm run build${mode ? `:${mode}` : ''}`);
 
@@ -62,11 +63,13 @@ const substituteFile = (from: string, to: string, direction: 'fwd' | 'rev') => {
 };
 
 const buildFirefox = async (mode: string) => {
-  const uuid = process.env.MOZ_ID || randomUUID();
-  log.info(`Building for Firefox ${uuid}`);
-
   substituteFile('manifest.moz.json', 'manifest.json', 'fwd');
   substituteFile('.env.moz', '.env', 'fwd');
+
+  dotenv.config();
+
+  const uuid = process.env.MOZ_ID || randomUUID();
+  log.info(`Building for Firefox ${uuid}`);
 
   let stopped = false;
   try {
