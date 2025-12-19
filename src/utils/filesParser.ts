@@ -8,7 +8,7 @@
 
 import log from 'loglevel';
 import { Attachment } from '@/services/models';
-import { sendGptApiRequestProxy } from '@/utils/requests';
+import { sendGptApiRequest } from '@/utils/requests';
 import { connectDB } from '@/utils/db';
 import { getConfig } from '@/utils/scriptManagement';
 import { getSettings } from '@/utils/settingsManagement';
@@ -46,11 +46,20 @@ const getConversations = async () => {
   log.debug(`Last updated chat date: ${lastUpdatedChatDate}`);
 
   while (true) {
-    const { data } = await sendGptApiRequestProxy<Conversations>(
+    const { data, status } = await sendGptApiRequest<Conversations>(
       `/conversations?offset=${offset}&limit=${limit}&order=updated`,
       'GET',
       tabsState.config?.authToken,
     );
+
+    if (status === 401) {
+      log.warn('Auth token expired');
+      return [];
+    }
+    if (status >= 400) {
+      throw new Error(`API request failed with status ${status} ${data}`);
+    }
+
     log.debug(`Conversations length: ${data.items.length}`);
 
     const lastUpdatedChatIndex = data.items.toReversed().findIndex((item) => new Date(item.update_time) > lastUpdatedChatDate);
@@ -75,7 +84,7 @@ const getConversations = async () => {
 const getConversation = async (id: string) => {
   log.debug(`Getting conversation: ${id}`);
   await refreshConfig();
-  const { data } = await sendGptApiRequestProxy<Conversation>(`/conversation/${id}`, 'GET', tabsState.config?.authToken);
+  const { data } = await sendGptApiRequest<Conversation>(`/conversation/${id}`, 'GET', tabsState.config?.authToken);
   return data;
 };
 
@@ -87,11 +96,20 @@ const getGizmos = async () => {
   const gizmos: GizmoItem[] = [];
 
   while (true) {
-    const { data } = await sendGptApiRequestProxy<Gizmos>(
+    const { data, status } = await sendGptApiRequest<Gizmos>(
       `/gizmos/snorlax/sidebar?conversations_per_gizmo=5&owned_only=true${cursor ? `&cursor=${cursor}` : ''}`,
       'GET',
       tabsState.config?.authToken,
     );
+
+    if (status === 401) {
+      log.warn('Auth token expired');
+      return [];
+    }
+    if (status >= 400) {
+      throw new Error(`API request failed with status ${status} ${data}`);
+    }
+
     log.debug(`Gizmos length: ${data.items.length}`);
 
     gizmos.push(...data.items);
@@ -138,7 +156,7 @@ const getGizmoConversations = async (gizmoItem: GizmoItem) => {
   }
 
   while (true) {
-    const { data } = await sendGptApiRequestProxy<GizmoConversations>(
+    const { data } = await sendGptApiRequest<GizmoConversations>(
       `/gizmos/${gizmoId}/conversations?cursor=${cursor}`,
       'GET',
       tabsState.config?.authToken,

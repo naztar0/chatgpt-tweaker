@@ -10,7 +10,7 @@ import log from 'loglevel';
 import type { DB } from '@/services/db';
 import { File } from '@/services/models';
 import { Attachment } from '@/services/models';
-import { sendGptApiRequestProxy } from '@/utils/requests';
+import { sendGptApiRequest } from '@/utils/requests';
 import { connectDB } from '@/utils/db';
 import { getConfig } from '@/utils/scriptManagement';
 import { getSettings } from '@/utils/settingsManagement';
@@ -40,7 +40,7 @@ const getDownloadUrl = async (attachment: Attachment) => {
   if (attachment.chatType === 'gizmo') {
     params.set('gizmo_id', attachment.chatId);
   }
-  const { data } = await sendGptApiRequestProxy<DownloadData>(`/files/download/${attachment.id}?${params}`, 'GET', tabsState.config?.authToken);
+  const { data } = await sendGptApiRequest<DownloadData>(`/files/download/${attachment.id}?${params}`, 'GET', tabsState.config?.authToken);
   return data.download_url;
 };
 
