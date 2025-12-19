@@ -7,15 +7,9 @@
  */
 
 import { sendApiRequest } from '@/utils/requests';
+import { initStorageData } from '@/utils/helpers';
+import { initConfig } from '@/utils/initialData';
 import { FIREFOX } from '@/config';
-
-const initConfig: Config = {
-  ok: false,
-  remoteMatches: [],
-  localMatches: [],
-  scriptsCount: 0,
-  scriptsUrls: [],
-};
 
 export const refreshConfig = async () => {
   try {
@@ -36,17 +30,7 @@ export const getConfig = async () => {
     await chrome.storage.local.set({ config: initConfig });
     storage = await chrome.storage.local.get<{ config: Config }>(['config']);
   }
-  return initializeConfig(storage.config);
-};
-
-const initializeConfig = (config: Config) => {
-  // check all config fields and add missing ones
-  for (const key of Object.keys(initConfig) as (keyof Config)[]) {
-    if (config[key] === undefined) {
-      config[key] = initConfig[key] as never;
-    }
-  }
-  return config;
+  return initStorageData(storage.config, initConfig);
 };
 
 export const getConfigSync = ()=> {

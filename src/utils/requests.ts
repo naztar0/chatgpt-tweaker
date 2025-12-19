@@ -8,13 +8,11 @@
 
 import * as config from '@/config';
 
-type RequestMethod = 'GET' | 'POST';
-
 let siteLanguage: string = config.SITE_LANGUAGES[0];
 
-export async function sendApiRequest<T>(
+export const sendApiRequest = async <T>(
   url: string, method: RequestMethod, data?: any,
-): Promise<{ data: T, status: number }> {
+): Promise<{ data: T, status: number }> => {
   const res = await fetch(`${config.SITE_URL}${config.API_PATH}${url}`, {
     method,
     headers: { 'Content-Type': 'application/json' },
@@ -22,7 +20,25 @@ export async function sendApiRequest<T>(
   });
   data = await res.json();
   return { data, status: res.status };
-}
+};
+
+export const sendGptApiRequest = async <T>(
+  url: string, method: RequestMethod, authToken?: string, data?: any,
+): Promise<{ data: T, status: number }> => {
+  if (!authToken) {
+    throw new Error('No authentication token');
+  }
+  const res = await fetch(`${config.TARGET_URL}/backend-api${url}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${authToken}`,
+    },
+    body: JSON.stringify(data),
+  });
+  data = await res.json();
+  return { data, status: res.status };
+};
 
 const mergeLang = (l: string[]) => l.length > 1 ? `${l[0]}_${l[1].toUpperCase()}` : l[0];
 

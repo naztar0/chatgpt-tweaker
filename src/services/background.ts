@@ -7,10 +7,13 @@
  */
 
 import log from 'loglevel';
-import { refreshConfig } from '@/utils/scriptManagement';
-import { getSettings } from '@/utils/settingsManagement';
+import { getConfig, updateConfig, refreshConfig } from '@/utils/scriptManagement';
+import { getSettings, updateSettings } from '@/utils/settingsManagement';
 import { reloadAllTargets } from '@/utils/tabManagement';
 import { getSiteUrl, initSiteLanguage } from '@/utils/requests';
+import { startFilesParser } from '@/utils/filesParser';
+import { startFilesDownloader } from '@/utils/filesDownloader';
+import { proxyDbRequest } from '@/utils/db';
 import {
   attachDebugger,
   debugEventHandler,
@@ -28,9 +31,18 @@ import {
 
 log.setLevel(DEV ? log.levels.DEBUG : log.levels.ERROR);
 
-const initialize = async () => {
-  await getSettings();
-  await initSiteLanguage();
+const initialize = () => {
+  (async () => {
+    await getSettings();
+    await initSiteLanguage();
+  })();
+};
+
+const startWorkers = () => {
+  (async () => {
+    await startFilesParser();
+    await startFilesDownloader();
+  })();
 };
 
 const addOnInstalledListener = () => {
@@ -41,6 +53,12 @@ const addOnInstalledListener = () => {
         await chrome.tabs.create({ url: getSiteUrl(ON_INSTALL_PATH), active: true });
       }
       setTimeout(reloadAllTargets, 800);
+    } else if (details.reason === 'update') {
+      const config = await getConfig();
+      if (config.killSwitched) {
+        await updateConfig({ killSwitched: false });
+        await updateSettings({ diagnosticMode: true });
+      }
     }
   });
 };
@@ -85,10 +103,49 @@ const addOnHistoryStateUpdatedListener = () => {
   }, { url: [{ urlMatches: TARGET_URL_RE.source }] });
 };
 
+const addOnMessageListener = () => {
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message.target !== 'background') {
+      return;
+    }
+    const { type, data } = message;
+    switch (type) {
+      case 'dbRequest':
+        proxyDbRequest(data.method, data.args).then(sendResponse).catch(sendResponse);
+        return true;
+    }
+  });
+};
+
+const addTunnelListener = () => {
+  const listener = (onContentMessage: (port: MessagePort, e: MessageEvent) => void) => {
+    self.onmessage = (connEstablishedEvt) => {
+      if (connEstablishedEvt.data === 'port') {
+        connEstablishedEvt.ports[0].onmessage = (messageEvent) =>
+          onContentMessage(connEstablishedEvt.ports[0], messageEvent);
+        connEstablishedEvt.ports[0].postMessage(null);
+      }
+    };
+  };
+  listener(async (port: MessagePort, e: MessageEvent) => {
+    const { type, data } = e.data;
+    switch (type) {
+      case 'getFile':
+        const file = await proxyDbRequest('getFile', [data]);
+        port.postMessage({
+          type: 'result',
+          data: file,
+        });
+    }
+  });
+};
+
 addOnInstalledListener();
 addOnStartupListener();
 addConfigUpdater();
 addOnHistoryStateUpdatedListener();
+addOnMessageListener();
+addTunnelListener();
 
 if (FIREFOX) {
   addOnBeforeRequestHandler();
@@ -98,4 +155,5 @@ if (FIREFOX) {
   addOnCommittedListener();
 }
 
-initialize().then();
+initialize();
+startWorkers();

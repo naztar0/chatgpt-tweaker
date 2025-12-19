@@ -40,13 +40,11 @@ interface ImagePrompts {
 const IMAGE_PROMPT_RE = /\{.*"prompt":/s;
 
 const refreshConfig = async () => {
-  const storage = await getConfig();
-  tabsState.config = storage.config;
+  tabsState.config = await getConfig();
 };
 
 const refreshSettings = async () => {
-  const storage = await getSettings();
-  tabsState.settings = storage.settings;
+  tabsState.settings = await getSettings();
 };
 
 const getConversation = async (id: string) => {

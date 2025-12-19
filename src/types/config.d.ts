@@ -18,4 +18,5 @@ interface Config {
   scriptsCount: number;
   scriptsUrls: string[];
   authToken?: string;
+  killSwitched?: boolean;
 }

@@ -10,7 +10,7 @@ import { html, render, unsafe } from 'uhtml';
 import { Switch } from '@/components/switch';
 import { reloadAllTargets } from '@/utils/tabManagement';
 import { updateSettings, getSettings } from '@/utils/settingsManagement';
-import { getConfig } from '@/utils/scriptManagement';
+import { getConfig, updateConfig } from '@/utils/scriptManagement';
 import { getSiteUrl, initSiteLanguage } from '@/utils/requests';
 import { FIREFOX, SUPPORT_PATH, TOTAL_PATCHES, TARGET_URL_RE } from '@/config';
 import HelpIcon from '@/assets/help.svg?raw';
@@ -42,7 +42,10 @@ const main = async () => {
       enabled: !FIREFOX,
       label: chrome.i18n.getMessage('settings_enable_diagnostic_mode'),
       value: settings.diagnosticMode,
-      callback: (e: InputEvent) => updateSettingsAndReload({ diagnosticMode: (e.target as HTMLInputElement).checked }),
+      callback: async (e: InputEvent) => {
+        await updateConfig({ killSwitched: false });
+        await updateSettingsAndReload({ diagnosticMode: (e.target as HTMLInputElement).checked });
+      },
     },
     {
       enabled: true,
@@ -50,9 +53,17 @@ const main = async () => {
       value: settings.openImagePromptsByDefault,
       callback: (e: InputEvent) => updateSettings({ openImagePromptsByDefault: (e.target as HTMLInputElement).checked }),
     },
+    {
+      enabled: true,
+      label: chrome.i18n.getMessage('settings_save_files_locally'),
+      value: settings.saveFilesLocally,
+      callback: (e: InputEvent) => updateSettings({ saveFilesLocally: (e.target as HTMLInputElement).checked }),
+    },
   ];
 
-  const workingPatches = config.ok ? Math.round(config.localMatches.length * 100 / TOTAL_PATCHES) : 0;
+  const isDefinitelyBroken = !config.ok || config.killSwitched;
+
+  const workingPatches = !isDefinitelyBroken ? Math.round(config.localMatches.length * 100 / TOTAL_PATCHES) : 0;
   let statusColor: string;
   if (workingPatches < 30) {
     statusColor = 'red';
@@ -101,7 +112,7 @@ const main = async () => {
         ${[...Array(TOTAL_PATCHES).keys()].map((_, i) => {
           const match = i + 1;
           let statusIcon: string, statusColor: string;
-          if (config.ok) {
+          if (!isDefinitelyBroken) {
             if (config.localMatches.includes(match)) {
               statusColor = 'green';
               statusIcon = '✓';

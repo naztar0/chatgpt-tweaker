@@ -21,9 +21,28 @@
 }
 
 .tweaker-files-table {
+  & .tweaker-files-filters {
+    margin-bottom: 10px;
+
+    & .filters-buttons {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+
+      & button {
+        padding: 8px 12px;
+        margin: 0;
+
+        &.active {
+          background-color: var(--menu-item-active);
+        }
+      }
+    }
+  }
+
   & table {
     width: 100%;
     table-layout: fixed;
+    margin-bottom: 80px;
 
     & colgroup {
       & col:nth-child(1) { width: 40%; }
@@ -75,6 +94,14 @@
           }
         }
       }
+    }
+  }
+
+  & button:disabled {
+    opacity: 0.5;
+
+    &:hover {
+      background-color: transparent;
     }
   }
 }

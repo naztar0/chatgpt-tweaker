@@ -1,28 +1,80 @@
 {
-  "extension_name": { "message": "ChatGPT Tweaker" },
-  "extension_description": { "message": "Diagnose ChatGPT se koppelvlak en pas klein versoenbaarheids-patches toe." },
-  "extension_default_title": { "message": "ChatGPT Tweaker" },
-
-  "files_title": { "message": "Lêers" },
-  "files_col_name": { "message": "Naam" },
-  "files_col_size": { "message": "Grootte" },
-  "files_col_date": { "message": "Skeppingsdatum" },
-  "files_preview": { "message": "Voorskou" },
-  "files_download": { "message": "Laai af" },
-  "no_files_found": { "message": "Geen lêers gevind nie" },
-
-  "settings_title": { "message": "Instellings" },
-  "settings_enable_diagnostic_mode": { "message": "Diagnostiese modus" },
-  "settings_open_image_prompts_by_default": { "message": "Open beeld-prompts by verstek" },
-
-  "functional_patches": { "message": "$1% van die patches werk" },
-  "patches_legend_1": { "message": "werk" },
-  "patches_legend_2": { "message": "gebreek" },
-  "patches_legend_3": { "message": "reggemaak (wag vir opdatering)" },
-  "patch_title_1": { "message": "Aktiveer regenerasie-knoppie vir pasgemaakte GPT’s en projekte" },
-  "patch_title_2": { "message": "Aktiveer regenerasie-knoppie vir boodskappe met foto" },
-  "patch_title_3": { "message": "Aktiveer wysig-knoppie vir boodskappe met navorsing" },
-  "patch_title_4": { "message": "Aktiveer wysig-knoppie vir boodskappe met foto" },
-
-  "support": { "message": "Ondersteuning" }
+  "extension_name": {
+    "message": "ChatGPT Tweaker"
+  },
+  "extension_description": {
+    "message": "Diagnose ChatGPT se koppelvlak en pas klein versoenbaarheids-patches toe."
+  },
+  "extension_default_title": {
+    "message": "ChatGPT Tweaker"
+  },
+  "files_title": {
+    "message": "Lêers"
+  },
+  "files_col_name": {
+    "message": "Naam"
+  },
+  "files_col_size": {
+    "message": "Grootte"
+  },
+  "files_col_date": {
+    "message": "Skeppingsdatum"
+  },
+  "files_preview": {
+    "message": "Voorskou"
+  },
+  "files_download": {
+    "message": "Laai af"
+  },
+  "files_search_placeholder": {
+    "message": "Soek volgens naam of kletstitel..."
+  },
+  "files_filter_user": {
+    "message": "Gebruiker"
+  },
+  "files_filter_assistant": {
+    "message": "Assistent"
+  },
+  "no_files_found": {
+    "message": "Geen lêers gevind nie"
+  },
+  "settings_title": {
+    "message": "Instellings"
+  },
+  "settings_enable_diagnostic_mode": {
+    "message": "Diagnostiese modus"
+  },
+  "settings_open_image_prompts_by_default": {
+    "message": "Open beeld-prompts by verstek"
+  },
+  "settings_save_files_locally": {
+    "message": "Stoor lêers plaaslik"
+  },
+  "functional_patches": {
+    "message": "$1% van die patches werk"
+  },
+  "patches_legend_1": {
+    "message": "werk"
+  },
+  "patches_legend_2": {
+    "message": "gebreek"
+  },
+  "patches_legend_3": {
+    "message": "reggemaak (wag vir opdatering)"
+  },
+  "patch_title_1": {
+    "message": "Aktiveer regenerasie-knoppie vir pasgemaakte GPT’s en projekte"
+  },
+  "patch_title_2": {
+    "message": "Aktiveer regenerasie-knoppie vir boodskappe met foto"
+  },
+  "patch_title_3": {
+    "message": "Aktiveer wysig-knoppie vir boodskappe met navorsing"
+  },
+  "patch_title_4": {
+    "message": "Aktiveer wysig-knoppie vir boodskappe met foto"
+  },
+  "support": {
+    "message": "Ondersteuning"
+  }
 }

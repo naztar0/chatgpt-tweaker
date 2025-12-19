@@ -1,28 +1,80 @@
 {
-  "extension_name": { "message": "ChatGPT Tweaker" },
-  "extension_description": { "message": "Diagnostica l’interfaccia di ChatGPT e applica piccole patch di compatibilità." },
-  "extension_default_title": { "message": "ChatGPT Tweaker" },
-
-  "files_title": { "message": "File" },
-  "files_col_name": { "message": "Nome" },
-  "files_col_size": { "message": "Dimensione" },
-  "files_col_date": { "message": "Data di creazione" },
-  "files_preview": { "message": "Anteprima" },
-  "files_download": { "message": "Scarica" },
-  "no_files_found": { "message": "Nessun file trovato" },
-
-  "settings_title": { "message": "Impostazioni" },
-  "settings_enable_diagnostic_mode": { "message": "Modalità diagnostica" },
-  "settings_open_image_prompts_by_default": { "message": "Apri i prompt di immagine per impostazione predefinita" },
-
-  "functional_patches": { "message": "Funziona il $1% delle patch" },
-  "patches_legend_1": { "message": "funziona" },
-  "patches_legend_2": { "message": "non funziona" },
-  "patches_legend_3": { "message": "corretto (in attesa di aggiornamento)" },
-  "patch_title_1": { "message": "Abilita il pulsante Rigenera per GPT e progetti personalizzati" },
-  "patch_title_2": { "message": "Abilita il pulsante Rigenera per i messaggi con foto" },
-  "patch_title_3": { "message": "Abilita il pulsante Modifica per i messaggi con ricerche" },
-  "patch_title_4": { "message": "Abilita il pulsante Modifica per i messaggi con foto" },
-
-  "support": { "message": "Supporto" }
+  "extension_name": {
+    "message": "ChatGPT Tweaker"
+  },
+  "extension_description": {
+    "message": "Diagnostica l’interfaccia di ChatGPT e applica piccole patch di compatibilità."
+  },
+  "extension_default_title": {
+    "message": "ChatGPT Tweaker"
+  },
+  "files_title": {
+    "message": "File"
+  },
+  "files_col_name": {
+    "message": "Nome"
+  },
+  "files_col_size": {
+    "message": "Dimensione"
+  },
+  "files_col_date": {
+    "message": "Data di creazione"
+  },
+  "files_preview": {
+    "message": "Anteprima"
+  },
+  "files_download": {
+    "message": "Scarica"
+  },
+  "files_search_placeholder": {
+    "message": "Cerca per nome o titolo della chat..."
+  },
+  "files_filter_user": {
+    "message": "Utente"
+  },
+  "files_filter_assistant": {
+    "message": "Assistente"
+  },
+  "no_files_found": {
+    "message": "Nessun file trovato"
+  },
+  "settings_title": {
+    "message": "Impostazioni"
+  },
+  "settings_enable_diagnostic_mode": {
+    "message": "Modalità diagnostica"
+  },
+  "settings_open_image_prompts_by_default": {
+    "message": "Apri i prompt di immagine per impostazione predefinita"
+  },
+  "settings_save_files_locally": {
+    "message": "Salva i file localmente"
+  },
+  "functional_patches": {
+    "message": "Funziona il $1% delle patch"
+  },
+  "patches_legend_1": {
+    "message": "funziona"
+  },
+  "patches_legend_2": {
+    "message": "non funziona"
+  },
+  "patches_legend_3": {
+    "message": "corretto (in attesa di aggiornamento)"
+  },
+  "patch_title_1": {
+    "message": "Abilita il pulsante Rigenera per GPT e progetti personalizzati"
+  },
+  "patch_title_2": {
+    "message": "Abilita il pulsante Rigenera per i messaggi con foto"
+  },
+  "patch_title_3": {
+    "message": "Abilita il pulsante Modifica per i messaggi con ricerche"
+  },
+  "patch_title_4": {
+    "message": "Abilita il pulsante Modifica per i messaggi con foto"
+  },
+  "support": {
+    "message": "Supporto"
+  }
 }

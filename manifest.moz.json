@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extension_name__",
   "description": "__MSG_extension_description__",
-  "version": "1.1.0",
+  "version": "1.2.2",
   "author": "Neulen",
   "homepage_url": "https://chatgpt-tweaker.neulen.dev",
   "default_locale": "en",
@@ -50,6 +50,11 @@
     {
       "matches": ["*://chatgpt.com/*"],
       "js": ["src/inject/filesTable.ts"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://chatgpt.com/*"],
+      "js": ["src/inject/killSwitch.ts"],
       "run_at": "document_idle"
     }
   ]

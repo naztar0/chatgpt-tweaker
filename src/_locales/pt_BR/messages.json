@@ -1,28 +1,80 @@
 {
-  "extension_name": { "message": "ChatGPT Tweaker" },
-  "extension_description": { "message": "Diagnostica a interface do ChatGPT e aplica pequenos patches de compatibilidade." },
-  "extension_default_title": { "message": "ChatGPT Tweaker" },
-
-  "files_title": { "message": "Arquivos" },
-  "files_col_name": { "message": "Nome" },
-  "files_col_size": { "message": "Tamanho" },
-  "files_col_date": { "message": "Data de criação" },
-  "files_preview": { "message": "Visualizar" },
-  "files_download": { "message": "Baixar" },
-  "no_files_found": { "message": "Nenhum arquivo encontrado" },
-
-  "settings_title": { "message": "Configurações" },
-  "settings_enable_diagnostic_mode": { "message": "Modo de diagnóstico" },
-  "settings_open_image_prompts_by_default": { "message": "Abrir prompts de imagem por padrão" },
-
-  "functional_patches": { "message": "$1% dos patches estão funcionando" },
-  "patches_legend_1": { "message": "funcional" },
-  "patches_legend_2": { "message": "com falha" },
-  "patches_legend_3": { "message": "corrigido (aguardando atualização)" },
-  "patch_title_1": { "message": "Ativar o botão de regenerar para GPTs e projetos personalizados" },
-  "patch_title_2": { "message": "Ativar o botão de regenerar para mensagens com foto" },
-  "patch_title_3": { "message": "Ativar o botão de editar para mensagens com pesquisa" },
-  "patch_title_4": { "message": "Ativar o botão de editar para mensagens com foto" },
-
-  "support": { "message": "Suporte" }
+  "extension_name": {
+    "message": "ChatGPT Tweaker"
+  },
+  "extension_description": {
+    "message": "Diagnostica a interface do ChatGPT e aplica pequenos patches de compatibilidade."
+  },
+  "extension_default_title": {
+    "message": "ChatGPT Tweaker"
+  },
+  "files_title": {
+    "message": "Arquivos"
+  },
+  "files_col_name": {
+    "message": "Nome"
+  },
+  "files_col_size": {
+    "message": "Tamanho"
+  },
+  "files_col_date": {
+    "message": "Data de criação"
+  },
+  "files_preview": {
+    "message": "Visualizar"
+  },
+  "files_download": {
+    "message": "Baixar"
+  },
+  "files_search_placeholder": {
+    "message": "Pesquisar por nome ou título do chat..."
+  },
+  "files_filter_user": {
+    "message": "Usuário"
+  },
+  "files_filter_assistant": {
+    "message": "Assistente"
+  },
+  "no_files_found": {
+    "message": "Nenhum arquivo encontrado"
+  },
+  "settings_title": {
+    "message": "Configurações"
+  },
+  "settings_enable_diagnostic_mode": {
+    "message": "Modo de diagnóstico"
+  },
+  "settings_open_image_prompts_by_default": {
+    "message": "Abrir prompts de imagem por padrão"
+  },
+  "settings_save_files_locally": {
+    "message": "Salvar arquivos localmente"
+  },
+  "functional_patches": {
+    "message": "$1% dos patches estão funcionando"
+  },
+  "patches_legend_1": {
+    "message": "funcional"
+  },
+  "patches_legend_2": {
+    "message": "com falha"
+  },
+  "patches_legend_3": {
+    "message": "corrigido (aguardando atualização)"
+  },
+  "patch_title_1": {
+    "message": "Ativar o botão de regenerar para GPTs e projetos personalizados"
+  },
+  "patch_title_2": {
+    "message": "Ativar o botão de regenerar para mensagens com foto"
+  },
+  "patch_title_3": {
+    "message": "Ativar o botão de editar para mensagens com pesquisa"
+  },
+  "patch_title_4": {
+    "message": "Ativar o botão de editar para mensagens com foto"
+  },
+  "support": {
+    "message": "Suporte"
+  }
 }

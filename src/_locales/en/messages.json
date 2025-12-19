@@ -9,11 +9,15 @@
   "files_col_date": { "message": "Date created" },
   "files_preview": { "message": "Preview" },
   "files_download": { "message": "Download" },
+  "files_search_placeholder": { "message": "Search by name or chat title..." },
+  "files_filter_user": { "message": "User" },
+  "files_filter_assistant": { "message": "Assistant" },
   "no_files_found": { "message": "No files found" },
 
   "settings_title": { "message": "Settings" },
   "settings_enable_diagnostic_mode": { "message": "Diagnostic mode" },
   "settings_open_image_prompts_by_default": { "message": "Open image prompts by default" },
+  "settings_save_files_locally": { "message": "Save files locally" },
 
   "functional_patches": { "message": "$1% of patches are functional"},
   "patches_legend_1": { "message": "functional" },

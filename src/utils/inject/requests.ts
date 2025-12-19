@@ -6,15 +6,15 @@
  * Copying, modifying, or distributing this code without permission is prohibited.
  */
 
-type RequestMethod = 'GET' | 'POST';
+import { TARGET_URL } from '@/config';
 
-export async function sendGptApiRequest <T>(
+export const sendGptApiRequest = async <T>(
   url: string, method: RequestMethod, authToken?: string, data?: any,
-): Promise<{ data: T, status: number }> {
+): Promise<{ data: T, status: number }> => {
   if (!authToken) {
     throw new Error('No authentication token');
   }
-  const res = await fetch(`https://chatgpt.com/backend-api${url}`, {
+  const res = await fetch(`${TARGET_URL}/backend-api${url}`, {
     method,
     credentials: 'include',
     headers: {
@@ -25,4 +25,4 @@ export async function sendGptApiRequest <T>(
   });
   data = await res.json();
   return { data, status: res.status };
-}
+};

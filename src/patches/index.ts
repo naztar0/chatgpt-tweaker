@@ -7,14 +7,14 @@
  */
 
 export const patches: Patch[] = [
-  // enable regenerate button for gizmos (custom GPTs and projects)
+  // enable regenerate button for gizmos (only custom GPTs)
   {
-    re: /(=![$\w]+\.some\([$\w]+=>[$\w]+\.getAudioAssetPointers\([$\w]+\)\.length>0\))&&![$\w]+&&![$\w]+/,
+    re: /(=![$\w]+\.some\([$\w]+=>[$\w]+\.getAudioAssetPointers\([$\w]+\)\.length>0\))&&[^,]+/,
     to: '$1',
   },
   // enable regenerate button for messages with photo
   {
-    re: /(return [\w$=|?!(\[\]]+\?\([$\w]+=)[$\w]+(\?[$\w]+\.jsx\([$\w]+,\{messages:[$\w]+,onModelSelect:[$\w]+}\))/,
+    re: /(return [\w$=|?!(\[\]]+\?\([$\w]+=)[$\w&!]+(\?[$\w]+\.jsx\([$\w]+,\{messages:[$\w]+,onModelSelect:[$\w]+}\))/,
     to: '$1false$2',
   },
   // enable edit button for messages with research
@@ -25,12 +25,6 @@ export const patches: Patch[] = [
   // enable edit button for messages with photo
   {
     re: /(=)[$\w]+\.some\([$\w]+=>[$\w]+\.content\.content_type===[$\w]+\.MultimodalText\)/,
-    to: '$1false',
-  },
-
-  // LEGACY enable edit button for messages with research
-  {
-    re: /(=)[$\w]+\?\.metadata\?\.system_hints\?\.includes\([$\w]+\.Research\)/,
     to: '$1false',
   },
 ];
