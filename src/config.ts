@@ -15,6 +15,7 @@ export const API_PATH: string = '/api/v1';
 export const ON_INSTALL_PATH: string = '/welcome';
 export const SUPPORT_PATH: string = '/faq';
 
+export const TARGET_URL = 'https://chatgpt.com';
 export const TARGET_URL_RE = /^https?:\/\/(www\.)?chatgpt\.com.*$/;
 export const TARGET_URL_PM = '*://chatgpt.com/*';
 export const STATIC_URL_PM = '*://*.oaistatic.com/assets/*';

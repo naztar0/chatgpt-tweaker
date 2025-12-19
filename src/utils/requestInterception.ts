@@ -7,12 +7,23 @@
  */
 
 import log from 'loglevel';
-import { getConfig, getConfigSync, updateConfig, addLocalMatches } from '@/utils/scriptManagement';
+import {
+  getConfig,
+  getConfigSync,
+  updateConfig,
+  addLocalMatches,
+} from '@/utils/scriptManagement';
 import { getSettings } from '@/utils/settingsManagement';
-import { utf8ToBase64 } from '@/utils/helpers';
-import { debuggerAttachedTabs, debuggerRootFetchedTabs, debuggerScriptsCount } from '@/utils/instantStorage';
+import { utf8ToBase64, isCdnUrl } from '@/utils/helpers';
+import {
+  debuggerAttachedTabs,
+  debuggerRootFetchedTabs,
+  debuggerScriptsCount,
+} from '@/utils/instantStorage';
 import { patches } from '@/patches';
 import { TARGET_URL_RE } from '@/config';
+
+const ACCESS_TOKEN_RE = /"accessToken":"(?<value>[\w._-]+)"/;
 
 export const detachDebugger = (tabId: number) => {
   chrome.debugger.detach({ tabId }).catch(log.warn);
@@ -140,9 +151,9 @@ export const debugEventHandler = async (
   const buf = new Uint8Array([...raw].map(c => c.charCodeAt(0)));
   const originalText = new TextDecoder('utf-8').decode(buf);
 
-  if (TARGET_URL_RE.test(url.origin)) {
+  if (TARGET_URL_RE.test(url.origin) && !isCdnUrl(url)) {
     await chrome.debugger.sendCommand({ tabId }, 'Fetch.continueRequest', { requestId });
-    const match = originalText.match(/\\"accessToken\\",\\"(?<value>[\w._-]+)\\"/);
+    const match = originalText.match(ACCESS_TOKEN_RE);
     if (match?.groups?.value) {
       updateConfig({ authToken: match?.groups?.value }).then();
     }
@@ -171,6 +182,12 @@ export const debugEventHandler = async (
 };
 
 export const onBeforeRequestHandler = (details: chrome.webRequest.WebRequestBodyDetails): chrome.webRequest.BlockingResponse => {
+  const config = getConfigSync();
+
+  if (config.killSwitched) {
+    return {};
+  }
+
   const filter = browser.webRequest.filterResponseData(details.requestId);
   const decoder = new TextDecoder();
   const encoder = new TextEncoder();
@@ -183,7 +200,7 @@ export const onBeforeRequestHandler = (details: chrome.webRequest.WebRequestBody
     let out = buf;
 
     if (details.type === 'main_frame') {
-      const match = out.match(/\\"accessToken\\",\\"(?<value>[\w._-]+)\\"/);
+      const match = out.match(ACCESS_TOKEN_RE);
       if (match?.groups?.value) {
         updateConfig({ authToken: match?.groups?.value }).then();
       }

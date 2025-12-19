@@ -16,7 +16,7 @@ export const utf8ToBase64 = (str: string) => {
   return btoa(bin);
 };
 
-export const formatDate = (dateStr: string) => {
+export const formatDate = (dateStr: string | Date) => {
   const date = new Date(dateStr);
   return date.toLocaleString(undefined, {
     year: 'numeric',
@@ -25,6 +25,13 @@ export const formatDate = (dateStr: string) => {
     hour: '2-digit',
     minute: '2-digit',
   });
+};
+
+export const parseTimestamp = (ts: number | string | null) => {
+  if (ts && typeof ts === 'number' && !Number.isInteger(ts)) {
+    return new Date(ts * 1e3);
+  }
+  return ts ? new Date(ts) : new Date();
 };
 
 export const formatSize = (bytes: number) => {
@@ -44,7 +51,7 @@ export const truncateMiddle = (str: string, maxLength: number) => {
   return str.slice(0, half) + '…' + str.slice(-half);
 };
 
-export function waitForElement<T extends Element>(selector: string, parent?: Element) {
+export const waitForElement = <T extends Element>(selector: string, parent?: Element) => {
   if (!parent) {
     parent = document.body;
   }
@@ -66,4 +73,10 @@ export function waitForElement<T extends Element>(selector: string, parent?: Ele
       attributes: true,
     });
   });
-}
+};
+
+export const isCdnUrl = (url: URL) => {
+  return url.pathname.startsWith('/cdn/');
+};
+
+export const sleep = (ms: number) => new Promise(res => setTimeout(res, ms));

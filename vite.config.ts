@@ -13,6 +13,14 @@ import manifest from './manifest.json';
 
 export default defineConfig({
   plugins: [crx({ manifest })],
+  build: {
+    rollupOptions: {
+      input: {
+        app: join(__dirname, 'index.html'),
+        tunnel: join(__dirname, 'tunnel/index.html'),
+      }
+    }
+  },
   base: '/',
   resolve: {
     alias: {

@@ -9,4 +9,5 @@
 interface Settings {
   diagnosticMode: boolean;
   openImagePromptsByDefault: boolean;
+  saveFilesLocally: boolean;
 }

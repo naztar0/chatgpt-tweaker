@@ -15,6 +15,7 @@ const initConfig: Config = {
   localMatches: [],
   scriptsCount: 0,
   scriptsUrls: [],
+  killSwitched: false,
 };
 
 export const refreshConfig = async () => {

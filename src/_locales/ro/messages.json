@@ -1,28 +1,80 @@
 {
-  "extension_name": { "message": "ChatGPT Tweaker" },
-  "extension_description": { "message": "Diagnosticarea interfeței ChatGPT și aplicarea unor mici patch-uri de compatibilitate." },
-  "extension_default_title": { "message": "ChatGPT Tweaker" },
-
-  "files_title": { "message": "Fișiere" },
-  "files_col_name": { "message": "Nume" },
-  "files_col_size": { "message": "Dimensiune" },
-  "files_col_date": { "message": "Data creării" },
-  "files_preview": { "message": "Previzualizare" },
-  "files_download": { "message": "Descarcă" },
-  "no_files_found": { "message": "Niciun fișier găsit" },
-
-  "settings_title": { "message": "Setări" },
-  "settings_enable_diagnostic_mode": { "message": "Mod diagnostic" },
-  "settings_open_image_prompts_by_default": { "message": "Deschide prompturile de imagine implicit" },
-
-  "functional_patches": { "message": "$1% dintre patch-uri funcționează" },
-  "patches_legend_1": { "message": "funcțional" },
-  "patches_legend_2": { "message": "nefuncțional" },
-  "patches_legend_3": { "message": "rezolvat (în așteptarea actualizării)" },
-  "patch_title_1": { "message": "Activează butonul de regenerare pentru GPT-uri și proiecte personalizate" },
-  "patch_title_2": { "message": "Activează butonul de regenerare pentru mesaje cu fotografie" },
-  "patch_title_3": { "message": "Activează butonul de editare pentru mesaje cu cercetare" },
-  "patch_title_4": { "message": "Activează butonul de editare pentru mesaje cu fotografie" },
-
-  "support": { "message": "Asistență" }
+  "extension_name": {
+    "message": "ChatGPT Tweaker"
+  },
+  "extension_description": {
+    "message": "Diagnosticarea interfeței ChatGPT și aplicarea unor mici patch-uri de compatibilitate."
+  },
+  "extension_default_title": {
+    "message": "ChatGPT Tweaker"
+  },
+  "files_title": {
+    "message": "Fișiere"
+  },
+  "files_col_name": {
+    "message": "Nume"
+  },
+  "files_col_size": {
+    "message": "Dimensiune"
+  },
+  "files_col_date": {
+    "message": "Data creării"
+  },
+  "files_preview": {
+    "message": "Previzualizare"
+  },
+  "files_download": {
+    "message": "Descarcă"
+  },
+  "files_search_placeholder": {
+    "message": "Căutare după nume sau titlul conversației..."
+  },
+  "files_filter_user": {
+    "message": "Utilizator"
+  },
+  "files_filter_assistant": {
+    "message": "Asistent"
+  },
+  "no_files_found": {
+    "message": "Niciun fișier găsit"
+  },
+  "settings_title": {
+    "message": "Setări"
+  },
+  "settings_enable_diagnostic_mode": {
+    "message": "Mod diagnostic"
+  },
+  "settings_open_image_prompts_by_default": {
+    "message": "Deschide prompturile de imagine implicit"
+  },
+  "settings_save_files_locally": {
+    "message": "Salvează fișierele local"
+  },
+  "functional_patches": {
+    "message": "$1% dintre patch-uri funcționează"
+  },
+  "patches_legend_1": {
+    "message": "funcțional"
+  },
+  "patches_legend_2": {
+    "message": "nefuncțional"
+  },
+  "patches_legend_3": {
+    "message": "rezolvat (în așteptarea actualizării)"
+  },
+  "patch_title_1": {
+    "message": "Activează butonul de regenerare pentru GPT-uri și proiecte personalizate"
+  },
+  "patch_title_2": {
+    "message": "Activează butonul de regenerare pentru mesaje cu fotografie"
+  },
+  "patch_title_3": {
+    "message": "Activează butonul de editare pentru mesaje cu cercetare"
+  },
+  "patch_title_4": {
+    "message": "Activează butonul de editare pentru mesaje cu fotografie"
+  },
+  "support": {
+    "message": "Asistență"
+  }
 }

@@ -9,6 +9,7 @@
 const initSettings: Settings = {
   diagnosticMode: false,
   openImagePromptsByDefault: true,
+  saveFilesLocally: true,
 };
 
 export const getSettings = async () => {
