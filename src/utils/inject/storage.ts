@@ -6,11 +6,15 @@
  * Copying, modifying, or distributing this code without permission is prohibited.
  */
 
+import { initStorageData } from '@/utils/helpers';
+import { initConfig, initSettings } from '@/utils/initialData';
 import { FIREFOX } from '@/config';
 
-export const getConfig = async () => chrome.storage.local.get<{ config: Config }>(['config']).then((value) => value.config);
+export const getConfig = async () => chrome.storage.local.get<{ config: Config }>(['config'])
+  .then((value) => initStorageData(value.config, initConfig));
 
-export const getSettings = async () => chrome.storage.local.get<{ settings: Settings }>(['settings']).then((value) => value.settings);
+export const getSettings = async () => chrome.storage.local.get<{ settings: Settings }>(['settings'])
+  .then((value) => initStorageData(value.settings, initSettings));
 
 export const updateConfig = async (update: Partial<Config>) => {
   const config = await getConfig();

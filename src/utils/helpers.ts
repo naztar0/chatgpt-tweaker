@@ -80,3 +80,12 @@ export const isCdnUrl = (url: URL) => {
 };
 
 export const sleep = (ms: number) => new Promise(res => setTimeout(res, ms));
+
+export function initStorageData<T extends object>(data: T, initConfig: T) {
+  for (const key of Object.keys(initConfig) as (keyof T)[]) {
+    if (data[key] === undefined) {
+      data[key] = initConfig[key] as never;
+    }
+  }
+  return data;
+}
