@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -62,7 +62,8 @@ const getConversations = async () => {
 
     log.debug(`Conversations length: ${data.items.length}`);
 
-    const lastUpdatedChatIndex = data.items.toReversed().findIndex((item) => new Date(item.update_time) > lastUpdatedChatDate);
+    const lastUpdatedChatIndex = data.items.toReversed().findIndex((item) =>
+      new Date(item.update_time) > lastUpdatedChatDate);
     log.debug(`Last updated chat index: ${data.items.length - lastUpdatedChatIndex}`);
 
     if (lastUpdatedChatIndex === -1) {
@@ -140,7 +141,8 @@ const getGizmoConversations = async (gizmoItem: GizmoItem) => {
 
   log.debug('Checking for inline gizmo conversations');
   const inlineConversations = gizmoItem.conversations.items;
-  const lastUpdatedChatIndex = inlineConversations.toReversed().findIndex((item) => new Date(item.update_time) > lastUpdatedChatDate);
+  const lastUpdatedChatIndex = inlineConversations.toReversed().findIndex((item) =>
+    new Date(item.update_time) > lastUpdatedChatDate);
   log.debug(`Last updated gizmo chat index: ${inlineConversations.length - lastUpdatedChatIndex}`);
 
   // if not all conversations are new
@@ -163,7 +165,8 @@ const getGizmoConversations = async (gizmoItem: GizmoItem) => {
     );
     log.debug(`Gizmo conversations length: ${data.items.length}`);
 
-    const lastUpdatedChatIndex = data.items.toReversed().findIndex((item) => new Date(item.update_time) > lastUpdatedChatDate);
+    const lastUpdatedChatIndex = data.items.toReversed().findIndex((item) =>
+      new Date(item.update_time) > lastUpdatedChatDate);
     log.debug(`Last updated gizmo chat index: ${data.items.length - lastUpdatedChatIndex}`);
 
     if (lastUpdatedChatIndex === -1) {

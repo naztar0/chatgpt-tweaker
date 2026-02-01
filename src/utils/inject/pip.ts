@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -32,7 +32,9 @@ const draw = (canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, img: HTM
   return requestAnimationFrame(() => draw(canvas, ctx, img));
 };
 
-export const openImageInPIP = async (url: string, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, video: HTMLVideoElement) => {
+export const openImageInPIP = async (
+  url: string, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, video: HTMLVideoElement,
+) => {
   const img = await loadImage(url);
 
   canvas.width = 800;

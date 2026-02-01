@@ -63,13 +63,13 @@
     "message": "düzeltildi (güncelleme bekleniyor)"
   },
   "patch_title_1": {
-    "message": "Özel GPT’ler ve projeler için yeniden oluştur düğmesini etkinleştir"
+    "message": "Özel GPT’ler için yeniden oluştur düğmesini etkinleştir"
   },
   "patch_title_2": {
-    "message": "Fotoğraflı mesajlar için yeniden oluştur düğmesini etkinleştir"
+    "message": "Sohbetlerde araştırmalar için düzenleme düğmesini etkinleştir"
   },
   "patch_title_3": {
-    "message": "Araştırmalı mesajlar için düzenle düğmesini etkinleştir"
+    "message": "Sohbetlerde ajanlar için düzenleme düğmesini etkinleştir"
   },
   "patch_title_4": {
     "message": "Fotoğraflı mesajlar için düzenle düğmesini etkinleştir"

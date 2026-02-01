@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -131,11 +131,11 @@ const addTunnelListener = () => {
     const { type, data } = e.data;
     switch (type) {
       case 'getFile':
-        const file = await proxyDbRequest('getFile', [data]);
-        port.postMessage({
-          type: 'result',
-          data: file,
-        });
+        proxyDbRequest('getFile', [data])
+          .then((file) => port.postMessage({
+            type: 'result',
+            data: file,
+          }));
     }
   });
 };

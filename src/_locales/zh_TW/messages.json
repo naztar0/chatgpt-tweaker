@@ -63,13 +63,13 @@
     "message": "已修正（等待更新）"
   },
   "patch_title_1": {
-    "message": "啟用自訂 GPT 與專案的重新生成按鈕"
+    "message": "啟用自訂 GPT 的重新生成按鈕"
   },
   "patch_title_2": {
-    "message": "啟用含照片訊息的重新生成按鈕"
+    "message": "在包含研究的聊天中啟用編輯按鈕"
   },
   "patch_title_3": {
-    "message": "啟用含研究內容訊息的編輯按鈕"
+    "message": "在包含代理的聊天中啟用編輯按鈕"
   },
   "patch_title_4": {
     "message": "啟用含照片訊息的編輯按鈕"

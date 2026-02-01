@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -40,7 +40,11 @@ const getDownloadUrl = async (attachment: Attachment) => {
   if (attachment.chatType === 'gizmo') {
     params.set('gizmo_id', attachment.chatId);
   }
-  const { data } = await sendGptApiRequest<DownloadData>(`/files/download/${attachment.id}?${params}`, 'GET', tabsState.config?.authToken);
+  const { data } = await sendGptApiRequest<DownloadData>(
+    `/files/download/${attachment.id}?${params}`,
+    'GET',
+    tabsState.config?.authToken,
+  );
   return data.download_url;
 };
 
@@ -80,7 +84,7 @@ export const startFilesDownloader = async () => {
       }
       const { blob, status } = await fetchFileAsBlob(url);
       if ([403, 404].includes(status)) {
-        log.debug(`File ${attachment.id} got status ${status}, deleting it from database`)
+        log.debug(`File ${attachment.id} got status ${status}, deleting it from database`);
         await db.deleteAttachment(attachment.id);
         continue;
       }

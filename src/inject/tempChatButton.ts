@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -52,7 +52,8 @@ const addTempChatButton = async () => {
   const { isTempChat } = getTempChatParams();
 
   const button = document.createElement('button');
-  button.className = 'hover:bg-token-surface-hover flex h-9 w-9 items-center justify-center rounded-lg focus-visible:outline-0 disabled:opacity-50 rounded-full!';
+  button.className = `hover:bg-token-surface-hover flex h-9 w-9 items-center justify-center rounded-lg
+  focus-visible:outline-0 disabled:opacity-50 rounded-full!`;
   button.onclick = switchTempChat.bind(null, button);
 
   setButtonIcon(button, isTempChat);

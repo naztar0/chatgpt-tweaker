@@ -63,13 +63,13 @@
     "message": "korjattu (odottaa päivitystä)"
   },
   "patch_title_1": {
-    "message": "Ota käyttöön Regenerate-painike custom GPT:ille ja projekteille"
+    "message": "Ota käyttöön Regenerate-painike custom GPT:ille"
   },
   "patch_title_2": {
-    "message": "Ota käyttöön Regenerate-painike viesteille, joissa on kuva"
+    "message": "Ota muokkauspainike käyttöön tutkimuksia sisältävissä keskusteluissa"
   },
   "patch_title_3": {
-    "message": "Ota käyttöön Edit-painike viesteille, joissa on tutkimus"
+    "message": "Ota muokkauspainike käyttöön agentteja sisältävissä keskusteluissa"
   },
   "patch_title_4": {
     "message": "Ota käyttöön Edit-painike viesteille, joissa on kuva"

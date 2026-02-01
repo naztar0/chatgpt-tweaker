@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -51,13 +51,15 @@ const main = async () => {
       enabled: true,
       label: chrome.i18n.getMessage('settings_open_image_prompts_by_default'),
       value: settings.openImagePromptsByDefault,
-      callback: (e: InputEvent) => updateSettings({ openImagePromptsByDefault: (e.target as HTMLInputElement).checked }),
+      callback: (e: InputEvent) =>
+        updateSettings({ openImagePromptsByDefault: (e.target as HTMLInputElement).checked }),
     },
     {
       enabled: true,
       label: chrome.i18n.getMessage('settings_save_files_locally'),
       value: settings.saveFilesLocally,
-      callback: (e: InputEvent) => updateSettings({ saveFilesLocally: (e.target as HTMLInputElement).checked }),
+      callback: (e: InputEvent) =>
+        updateSettings({ saveFilesLocally: (e.target as HTMLInputElement).checked }),
     },
   ];
 
@@ -130,7 +132,7 @@ const main = async () => {
           return html`
             <div class=${`patch ${statusColor}`}>
               <span>${statusIcon}</span>
-              <span>${chrome.i18n.getMessage(`patch_title_${i % 4 + 1}`)}</span>
+              <span>${chrome.i18n.getMessage(`patch_title_${match}`)}</span>
             </div>
           `;
         })}

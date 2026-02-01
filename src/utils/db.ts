@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -16,7 +16,8 @@ export const connectDB = async (db?: DB) => {
   return db;
 };
 
-export const proxyDbRequest = async <M extends keyof DB>(method: M, args: Parameters<DB[M]>): Promise<Awaited<ReturnType<DB[M]>>> => {
+export const proxyDbRequest =
+  async <M extends keyof DB>(method: M, args: Parameters<DB[M]>): Promise<Awaited<ReturnType<DB[M]>>> => {
   const db = await connectDB();
   // @ts-ignore
   return db[method](...args);

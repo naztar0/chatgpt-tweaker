@@ -63,13 +63,13 @@
     "message": "corregit (pendent d’actualització)"
   },
   "patch_title_1": {
-    "message": "Activar el botó de regenerar per a GPTs i projectes personalitzats"
+    "message": "Activar el botó de regenerar per a GPTs"
   },
   "patch_title_2": {
-    "message": "Activar el botó de regenerar per a missatges amb foto"
+    "message": "Activar el botó d’edició als xats amb investigació"
   },
   "patch_title_3": {
-    "message": "Activar el botó d’edició per a missatges amb recerca"
+    "message": "Activar el botó d’edició als xats amb agents"
   },
   "patch_title_4": {
     "message": "Activar el botó d’edició per a missatges amb foto"

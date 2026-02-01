@@ -63,13 +63,13 @@
     "message": "javítva (frissítésre vár)"
   },
   "patch_title_1": {
-    "message": "A Regenerate gomb engedélyezése az egyedi GPT-khez és projektekhez"
+    "message": "A Regenerate gomb engedélyezése az egyedi GPT-khez"
   },
   "patch_title_2": {
-    "message": "A Regenerate gomb engedélyezése a fényképes üzenetekhez"
+    "message": "Az editálás gomb engedélyezése a kutatási csevegésekben"
   },
   "patch_title_3": {
-    "message": "Az Edit gomb engedélyezése a kutatási üzenetekhez"
+    "message": "Az editálás gomb engedélyezése az ügynökökkel folytatott csevegésekben"
   },
   "patch_title_4": {
     "message": "Az Edit gomb engedélyezése a fényképes üzenetekhez"

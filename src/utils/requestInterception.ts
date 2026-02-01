@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -71,7 +71,7 @@ const initSession = async (tabId: number, tabUrl: string, scriptsUrls: string[],
 };
 
 export const attachDebugger = async (tabId: number, tabUrl: string) => {
-  const ready = debuggerAttachedTabs.has(tabId)
+  const ready = debuggerAttachedTabs.has(tabId);
   if (ready) {
     debuggerAttachedTabs.delete(tabId);
     return;
@@ -134,7 +134,7 @@ export const debugEventHandler = async (
     return;
   }
 
-  log.debug(request)
+  log.debug(request);
 
   if (responseStatusCode < 200 || responseStatusCode >= 300) {
     await chrome.debugger.sendCommand({ tabId }, 'Fetch.continueRequest', { requestId });
@@ -181,7 +181,9 @@ export const debugEventHandler = async (
   }
 };
 
-export const onBeforeRequestHandler = (details: chrome.webRequest.WebRequestBodyDetails): chrome.webRequest.BlockingResponse => {
+export const onBeforeRequestHandler = (
+  details: chrome.webRequest.WebRequestBodyDetails,
+): chrome.webRequest.BlockingResponse => {
   const config = getConfigSync();
 
   if (config.killSwitched) {

@@ -4,10 +4,12 @@
 // C: background script/worker
 
 // A (content script) cannot pass transferables (e.g. Blobs with GB of data) to C (background script/worker) directly
-// So we create a tunnel by passing a MessageChannel to B (injected iframe/script) that passes it to C (background script)
+// So we create a tunnel by passing a MessageChannel to B
+// (injected iframe/script) that passes it to C (background script)
 // via the navigator.serviceWorker.messageChannel API which isn't available in content scripts
 // the injected iframe/script dissolves itself after the first message is received
-// once the tunnel is established, A can talk to C directly using transferabbles by using the standard MessageChannel API
+// once the tunnel is established, A can talk to C directly
+// using transferabbles by using the standard MessageChannel API
 export async function sendTunnelMessage(
   message: any,
   onMessage: (e: MessageEvent) => void,
@@ -16,12 +18,12 @@ export async function sendTunnelMessage(
   const secret = Math.random().toString(36);
   const url = new URL(chrome.runtime.getURL('/tunnel/index.html'));
   // this is why we need to set use_dynamic_url in manifest.json's web_accessible_resources entry
-  url.searchParams.set("secret", secret);
+  url.searchParams.set('secret', secret);
 
-  const el = document.createElement("div");
+  const el = document.createElement('div');
   // we attach the element to the shadow DOM to prevent it from bleeding
-  const root = el.attachShadow({ mode: "closed" });
-  const iframe = document.createElement("iframe");
+  const root = el.attachShadow({ mode: 'closed' });
+  const iframe = document.createElement('iframe');
   iframe.hidden = true;
   root.appendChild(iframe);
   (document.body || document.documentElement).appendChild(el);
@@ -36,7 +38,7 @@ export async function sendTunnelMessage(
   // once the iframe is loaded, we send the MessageChannel object to the iframe
   // by reference (transferable); this only happens once
   const mc = new MessageChannel();
-  iframe.contentWindow!.postMessage(secret, "*", [mc.port2]);
+  iframe.contentWindow!.postMessage(secret, '*', [mc.port2]);
 
   // we need to wait for the iframe to respond with its port
   // and assign onMessage to the port first so that addEventListener
@@ -44,7 +46,7 @@ export async function sendTunnelMessage(
   await new Promise((cb) => {
     mc.port1.onmessage = onMessage;
     // fulfill the promise after the first message (port is ready, bi-directionally)
-    mc.port1.addEventListener("message", cb, { once: true });
+    mc.port1.addEventListener('message', cb, { once: true });
   });
 
   // we can safely remove the injected element and it's iframe now

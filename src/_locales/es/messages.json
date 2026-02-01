@@ -63,13 +63,13 @@
     "message": "corregido (pendiente de actualización)"
   },
   "patch_title_1": {
-    "message": "Habilitar el botón de regenerar para GPTs y proyectos personalizados"
+    "message": "Habilitar el botón de regenerar para GPTs"
   },
   "patch_title_2": {
-    "message": "Habilitar el botón de regenerar para mensajes con foto"
+    "message": "Habilitar el botón de edición en chats con investigaciones"
   },
   "patch_title_3": {
-    "message": "Habilitar el botón de editar para mensajes con investigación"
+    "message": "Habilitar el botón de edición en chats con agentes"
   },
   "patch_title_4": {
     "message": "Habilitar el botón de editar para mensajes con foto"

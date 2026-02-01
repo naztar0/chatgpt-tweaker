@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -105,7 +105,8 @@ const updateImagePrompts = async () => {
 
   for (const [nodeId, nodeData] of Object.entries(tabsState.conversation.mapping)) {
     if (isImagePrompt(nodeData)) {
-      const json = (nodeData.message.content as TextContent).parts?.[0] || (nodeData.message.content as CodeContent).text;
+      const json = (nodeData.message.content as TextContent).parts?.[0]
+        || (nodeData.message.content as CodeContent).text;
       const request = JSON.parse(json) as ImageRequest;
       let id = nodeId;
       const parent = tabsState.conversation.mapping[nodeData.parent!];

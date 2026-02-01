@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -93,8 +93,8 @@ export const mimeToExt: Record<string, string> = {
   'application/x-7z-compressed': '7z',
   'application/x-rar-compressed': 'rar',
   'application/x-httpd-php': 'php',
-  "application/x-bzip2": "bz2",
-  "application/x-xz": "xz",
+  'application/x-bzip2': 'bz2',
+  'application/x-xz': 'xz',
   'application/sql': 'sql',
   'application/graphql': 'graphql',
   'application/vnd.ms-excel': 'xls',
@@ -139,15 +139,15 @@ export const mimeToExt: Record<string, string> = {
   'application/x-deb': 'deb',
   'application/x-rpm': 'rpm',
 
-  "text/csv": "csv",
-  "text/yaml": "yaml",
-  "application/ld+json": "jsonld",
-  "application/x-ruby": "rb",
-  "application/x-perl": "pl",
+  'text/csv': 'csv',
+  'text/yaml': 'yaml',
+  'application/ld+json': 'jsonld',
+  'application/x-ruby': 'rb',
+  'application/x-perl': 'pl',
 
-  "application/manifest+json": "webmanifest",
-  "application/x-web-app-manifest+json": "json",
-  "application/vnd.apple.mpegurl": "m3u8",
+  'application/manifest+json': 'webmanifest',
+  'application/x-web-app-manifest+json': 'json',
+  'application/vnd.apple.mpegurl': 'm3u8',
 };
 
 export const mimeToSpecName: Record<string, string> = {

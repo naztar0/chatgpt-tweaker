@@ -63,13 +63,13 @@
     "message": "수정됨 (업데이트 대기 중)"
   },
   "patch_title_1": {
-    "message": "사용자 정의 GPT와 프로젝트에 재생성 버튼 활성화"
+    "message": "사용자 정의 GPT에 재생성 버튼 활성화"
   },
   "patch_title_2": {
-    "message": "사진이 포함된 메시지에 재생성 버튼 활성화"
+    "message": "연구가 포함된 채팅에서 편집 버튼 활성화"
   },
   "patch_title_3": {
-    "message": "리서치 메시지에 편집 버튼 활성화"
+    "message": "에이전트가 포함된 채팅에서 편집 버튼 활성화"
   },
   "patch_title_4": {
     "message": "사진이 포함된 메시지에 편집 버튼 활성화"

@@ -63,13 +63,13 @@
     "message": "behoben (wartet auf Update)"
   },
   "patch_title_1": {
-    "message": "Regenerate-Schaltfläche für benutzerdefinierte GPTs und Projekte aktivieren"
+    "message": "Regenerate-Schaltfläche für benutzerdefinierte GPTs"
   },
   "patch_title_2": {
-    "message": "Regenerate-Schaltfläche für Nachrichten mit Foto aktivieren"
+    "message": "Bearbeitungsschaltfläche in Chats mit Forschung aktivieren"
   },
   "patch_title_3": {
-    "message": "Bearbeiten-Schaltfläche für Nachrichten mit Recherchen aktivieren"
+    "message": "Bearbeitungsschaltfläche in Chats mit Agenten aktivieren"
   },
   "patch_title_4": {
     "message": "Bearbeiten-Schaltfläche für Nachrichten mit Foto aktivieren"

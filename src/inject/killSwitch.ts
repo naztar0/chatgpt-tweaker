@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2025 Nazar Taran
+ * Copyright (c) 2026 Nazar Taran
  * All rights reserved.
  *
  * This source code is provided for reference and review only.
@@ -7,7 +7,7 @@
  */
 
 import { getConfig, getSettings, updateConfig, updateSettings } from '@/utils/inject/storage';
-import { sleep } from '@/utils/helpers'
+import { sleep } from '@/utils/helpers';
 import { FIREFOX} from '@/config';
 
 interface TabState {

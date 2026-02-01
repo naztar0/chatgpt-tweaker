@@ -63,13 +63,13 @@
     "message": "naprawiono (oczekuje aktualizacji)"
   },
   "patch_title_1": {
-    "message": "Włącz przycisk regeneracji dla niestandardowych GPT i projektów"
+    "message": "Włącz przycisk regeneracji dla niestandardowych GPT"
   },
   "patch_title_2": {
-    "message": "Włącz przycisk regeneracji dla wiadomości ze zdjęciem"
+    "message": "Włącz przycisk edycji w czatach z badaniami"
   },
   "patch_title_3": {
-    "message": "Włącz przycisk edycji dla wiadomości z badaniami"
+    "message": "Włącz przycisk edycji w czatach z agentami"
   },
   "patch_title_4": {
     "message": "Włącz przycisk edycji dla wiadomości ze zdjęciem"
