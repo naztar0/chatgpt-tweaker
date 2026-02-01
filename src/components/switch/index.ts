@@ -15,6 +15,7 @@ interface IProps {
   callback: (e: InputEvent) => void;
 }
 
+// noinspection HtmlUnknownAttribute
 export const Switch = (props: IProps) => html`
   <div class="switch">
     <input type="checkbox" .checked=${props.value} onchange=${props.callback} />

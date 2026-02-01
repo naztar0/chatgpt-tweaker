@@ -131,11 +131,11 @@ const addTunnelListener = () => {
     const { type, data } = e.data;
     switch (type) {
       case 'getFile':
-        const file = await proxyDbRequest('getFile', [data]);
-        port.postMessage({
-          type: 'result',
-          data: file,
-        });
+        proxyDbRequest('getFile', [data])
+          .then((file) => port.postMessage({
+            type: 'result',
+            data: file,
+          }));
     }
   });
 };

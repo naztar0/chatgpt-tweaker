@@ -105,7 +105,8 @@ const updateImagePrompts = async () => {
 
   for (const [nodeId, nodeData] of Object.entries(tabsState.conversation.mapping)) {
     if (isImagePrompt(nodeData)) {
-      const json = (nodeData.message.content as TextContent).parts?.[0] || (nodeData.message.content as CodeContent).text;
+      const json = (nodeData.message.content as TextContent).parts?.[0]
+        || (nodeData.message.content as CodeContent).text;
       const request = JSON.parse(json) as ImageRequest;
       let id = nodeId;
       const parent = tabsState.conversation.mapping[nodeData.parent!];

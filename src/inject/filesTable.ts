@@ -106,7 +106,11 @@ const getDownloadUrl = async (attachment: Attachment) => {
   if (attachment.chatType === 'gizmo') {
     params.set('gizmo_id', attachment.chatId);
   }
-  const { data } = await sendGptApiRequest<DownloadData>(`/files/download/${attachment.id}?${params}`, 'GET', tabsState.config?.authToken);
+  const { data } = await sendGptApiRequest<DownloadData>(
+    `/files/download/${attachment.id}?${params}`,
+    'GET',
+    tabsState.config?.authToken,
+  );
   return data.download_url;
 };
 
@@ -240,7 +244,8 @@ const createFilesTable = (root?: HTMLDivElement) => {
       <thead>
         ${['name', 'date', 'size'].map((col) => html`
           <th
-              class="text-token-text-primary rounded-lg px-3 py-2 transition-transform duration-100 ease-in hover:bg-token-main-surface-secondary"
+              class="text-token-text-primary rounded-lg px-3 py-2 transition-transform duration-100 ease-in 
+              hover:bg-token-main-surface-secondary"
               onclick=${() => onColumnClick(col)}
           >
             ${getColumn(col)}
@@ -256,7 +261,8 @@ const createFilesTable = (root?: HTMLDivElement) => {
             <td>
               <div class="flex items-center justify-end">
                 <button
-                    class="text-token-text-primary rounded-lg px-3 py-2 transition-transform duration-100 ease-in hover:bg-white active:scale-[0.9] dark:bg-transparent dark:hover:bg-gray-700"
+                    class="text-token-text-primary rounded-lg px-3 py-2 transition-transform duration-100 ease-in 
+                    hover:bg-white active:scale-[0.9] dark:bg-transparent dark:hover:bg-gray-700"
                     title="${chrome.i18n.getMessage('files_preview')}"
                     onclick=${() => onPreviewClick(file)}
                     .disabled=${!isImage(file.mimeType)}
@@ -264,7 +270,8 @@ const createFilesTable = (root?: HTMLDivElement) => {
                   ${unsafe(PreviewIcon)}
                 </button>
                 <button
-                    class="text-token-text-primary rounded-lg px-3 py-2 transition-transform duration-100 ease-in hover:bg-white active:scale-[0.9] dark:bg-transparent dark:hover:bg-gray-700"
+                    class="text-token-text-primary rounded-lg px-3 py-2 transition-transform duration-100 ease-in 
+                    hover:bg-white active:scale-[0.9] dark:bg-transparent dark:hover:bg-gray-700"
                     title="${chrome.i18n.getMessage('files_download')}"
                     onclick=${() => onDownloadClick(file)}
                 >
@@ -282,7 +289,8 @@ const createFilesTable = (root?: HTMLDivElement) => {
 };
 
 const createPageHeader = () => makeElement<HTMLDivElement>(html`
-  <header class="flex w-full items-center justify-between h-header-height bg-transparent sticky top-0 z-20 p-4 max-md:hidden">
+  <header class="flex w-full items-center justify-between h-header-height 
+  bg-transparent sticky top-0 z-20 p-4 max-md:hidden">
     <div class="flex items-center">
       <h1 class="px-2 text-lg font-normal select-none">
         ${chrome.i18n.getMessage('files_title')}
@@ -321,7 +329,8 @@ const createFiltersContainer = (root?: HTMLDivElement) => {
     <div class="tweaker-files-filters flex w-full max-w-4xl items-center justify-between bg-transparent">
       <div class="search-bar w-full">
         <input
-            class="w-full placeholder:text-token-text-tertiary border-none bg-transparent focus:border-transparent focus:ring-0 focus:outline-hidden"
+            class="w-full placeholder:text-token-text-tertiary border-none bg-transparent 
+            focus:border-transparent focus:ring-0 focus:outline-hidden"
             placeholder="${chrome.i18n.getMessage('files_search_placeholder')}"
             oninput=${onSearchInput}
         />
@@ -363,7 +372,8 @@ const createOpenFilesButton = () => makeElement<HTMLDivElement>(html`
 `);
 
 const createNoFilesFoundContainer = () => makeElement<HTMLDivElement>(html`
-  <div id="tweaker-files-table" class="tweaker-files-empty flex h-full w-full items-center justify-center text-token-text-tertiary">
+  <div id="tweaker-files-table" class="tweaker-files-empty flex h-full w-full items-center 
+  justify-center text-token-text-tertiary">
     <div>${chrome.i18n.getMessage('no_files_found')}</div>
   </div>
 `);

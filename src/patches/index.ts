@@ -6,6 +6,7 @@
  * Copying, modifying, or distributing this code without permission is prohibited.
  */
 
+/* eslint-disable max-len */
 export const patches: Patch[] = [
   // enable regenerate button for gizmos (only custom GPTs)
   {

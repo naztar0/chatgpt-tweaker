@@ -7,7 +7,7 @@
  */
 
 import { getConfig, getSettings, updateConfig, updateSettings } from '@/utils/inject/storage';
-import { sleep } from '@/utils/helpers'
+import { sleep } from '@/utils/helpers';
 import { FIREFOX} from '@/config';
 
 interface TabState {

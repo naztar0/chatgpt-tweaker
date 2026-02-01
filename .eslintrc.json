@@ -5,8 +5,7 @@
     "webextensions": true
   },
   "extends": [
-    "eslint:recommended",
-    "plugin:solid/recommended"
+    "eslint:recommended"
   ],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
@@ -14,7 +13,7 @@
     "sourceType": "module",
     "project": "./tsconfig.eslint.json"
   },
-  "plugins": ["solid", "import"],
+  "plugins": ["import"],
   "rules": {
     "linebreak-style": [ "error", "unix" ],
     "quotes": [ "error", "single" ],
@@ -27,6 +26,7 @@
     "no-param-reassign": "off",
     "no-plusplus": "off",
     "no-nested-ternary": "off",
-    "no-undef": "off"
+    "no-undef": "off",
+    "no-irregular-whitespace": "off"
   }
 }
