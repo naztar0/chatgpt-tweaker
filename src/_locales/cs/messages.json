@@ -63,13 +63,13 @@
     "message": "opraveno (čeká na aktualizaci)"
   },
   "patch_title_1": {
-    "message": "Povolit tlačítko regenerace pro vlastní GPT a projekty"
+    "message": "Povolit tlačítko regenerace pro vlastní GPT"
   },
   "patch_title_2": {
-    "message": "Povolit tlačítko regenerace pro zprávy s fotografií"
+    "message": "Povolit tlačítko úprav v chatech s výzkumem"
   },
   "patch_title_3": {
-    "message": "Povolit tlačítko úprav pro zprávy s výzkumem"
+    "message": "Povolit tlačítko úprav v chatech s agenty"
   },
   "patch_title_4": {
     "message": "Povolit tlačítko úprav pro zprávy s fotografií"

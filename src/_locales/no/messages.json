@@ -63,13 +63,13 @@
     "message": "fikset (venter på oppdatering)"
   },
   "patch_title_1": {
-    "message": "Aktiver regenereringsknappen for egendefinerte GPT-er og prosjekter"
+    "message": "Aktiver regenereringsknappen for egendefinerte GPT-er"
   },
   "patch_title_2": {
-    "message": "Aktiver regenereringsknappen for meldinger med bilde"
+    "message": "Aktiver redigeringsknappen i chatter med forskning"
   },
   "patch_title_3": {
-    "message": "Aktiver redigeringsknappen for meldinger med forskning"
+    "message": "Aktiver redigeringsknappen i chatter med agenter"
   },
   "patch_title_4": {
     "message": "Aktiver redigeringsknappen for meldinger med bilde"

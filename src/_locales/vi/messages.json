@@ -63,13 +63,13 @@
     "message": "đã sửa (chờ cập nhật)"
   },
   "patch_title_1": {
-    "message": "Bật nút tạo lại cho GPT và dự án tùy chỉnh"
+    "message": "Bật nút tạo lại cho GPT tùy chỉnh"
   },
   "patch_title_2": {
-    "message": "Bật nút tạo lại cho tin nhắn có ảnh"
+    "message": "Bật nút chỉnh sửa trong các cuộc trò chuyện có nghiên cứu"
   },
   "patch_title_3": {
-    "message": "Bật nút chỉnh sửa cho tin nhắn có nghiên cứu"
+    "message": "Bật nút chỉnh sửa trong các cuộc trò chuyện có tác nhân"
   },
   "patch_title_4": {
     "message": "Bật nút chỉnh sửa cho tin nhắn có ảnh"

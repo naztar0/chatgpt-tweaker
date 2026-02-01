@@ -63,13 +63,13 @@
     "message": "corrigido (aguardando atualização)"
   },
   "patch_title_1": {
-    "message": "Ativar o botão de regenerar para GPTs e projetos personalizados"
+    "message": "Ativar o botão de regenerar para GPTs"
   },
   "patch_title_2": {
-    "message": "Ativar o botão de regenerar para mensagens com foto"
+    "message": "Ativar botão de edição em chats com pesquisas"
   },
   "patch_title_3": {
-    "message": "Ativar o botão de editar para mensagens com pesquisa"
+    "message": "Ativar botão de edição em chats com agentes"
   },
   "patch_title_4": {
     "message": "Ativar o botão de editar para mensagens com foto"

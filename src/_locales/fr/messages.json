@@ -63,13 +63,13 @@
     "message": "corrigé (en attente de mise à jour)"
   },
   "patch_title_1": {
-    "message": "Activer le bouton Régénérer pour les GPTs et projets personnalisés"
+    "message": "Activer le bouton Régénérer pour les GPTs"
   },
   "patch_title_2": {
-    "message": "Activer le bouton Régénérer pour les messages avec photo"
+    "message": "Activer le bouton de modification dans les discussions avec des recherches"
   },
   "patch_title_3": {
-    "message": "Activer le bouton Modifier pour les messages avec recherche"
+    "message": "Activer le bouton de modification dans les discussions avec des agents"
   },
   "patch_title_4": {
     "message": "Activer le bouton Modifier pour les messages avec photo"

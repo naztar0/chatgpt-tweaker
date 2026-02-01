@@ -63,13 +63,13 @@
     "message": "corretto (in attesa di aggiornamento)"
   },
   "patch_title_1": {
-    "message": "Abilita il pulsante Rigenera per GPT e progetti personalizzati"
+    "message": "Abilita il pulsante Rigenera per GPT"
   },
   "patch_title_2": {
-    "message": "Abilita il pulsante Rigenera per i messaggi con foto"
+    "message": "Abilitare il pulsante di modifica nelle chat con ricerche"
   },
   "patch_title_3": {
-    "message": "Abilita il pulsante Modifica per i messaggi con ricerche"
+    "message": "Abilitare il pulsante di modifica nelle chat con agenti"
   },
   "patch_title_4": {
     "message": "Abilita il pulsante Modifica per i messaggi con foto"

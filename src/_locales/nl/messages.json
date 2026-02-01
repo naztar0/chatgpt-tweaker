@@ -63,13 +63,13 @@
     "message": "hersteld (in afwachting van update)"
   },
   "patch_title_1": {
-    "message": "Regenerate-knop inschakelen voor aangepaste GPT’s en projecten"
+    "message": "Regenerate-knop inschakelen voor aangepaste GPT’s"
   },
   "patch_title_2": {
-    "message": "Regenerate-knop inschakelen voor berichten met foto"
+    "message": "Bewerkknop inschakelen in chats met onderzoek"
   },
   "patch_title_3": {
-    "message": "Bewerkknop inschakelen voor berichten met onderzoek"
+    "message": "Bewerkknop inschakelen in chats met agents"
   },
   "patch_title_4": {
     "message": "Bewerkknop inschakelen voor berichten met foto"

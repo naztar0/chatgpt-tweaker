@@ -63,13 +63,13 @@
     "message": "rezolvat (în așteptarea actualizării)"
   },
   "patch_title_1": {
-    "message": "Activează butonul de regenerare pentru GPT-uri și proiecte personalizate"
+    "message": "Activează butonul de regenerare pentru GPT-uri"
   },
   "patch_title_2": {
-    "message": "Activează butonul de regenerare pentru mesaje cu fotografie"
+    "message": "Activează butonul de editare în chaturile cu cercetări"
   },
   "patch_title_3": {
-    "message": "Activează butonul de editare pentru mesaje cu cercetare"
+    "message": "Activează butonul de editare în chaturile cu agenți"
   },
   "patch_title_4": {
     "message": "Activează butonul de editare pentru mesaje cu fotografie"
